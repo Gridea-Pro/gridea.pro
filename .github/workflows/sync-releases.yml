@@ -1,0 +1,46 @@
+# Keep the changelog / download pages in sync with Gridea Pro releases.
+#
+# The site reads GitHub Releases at build time, so it only shows a new release after a rebuild.
+# Publishing a release in Gridea-Pro/gridea-pro sends a repository_dispatch here
+# (.github/workflows/notify-website.yml in that repo); this workflow refreshes the snapshot and
+# pushes it, and the push triggers the Vercel production deploy.
+name: Sync releases
+
+on:
+  repository_dispatch:
+    types: [gridea-pro-release]
+  workflow_dispatch:
+
+concurrency:
+  group: sync-releases
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Refresh releases snapshot
+        id: sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: echo "result=$(node scripts/sync-releases.mjs)" >> "$GITHUB_OUTPUT"
+
+      - name: Commit and push
+        if: steps.sync.outputs.result == 'changed'
+        env:
+          TAG: ${{ github.event.client_payload.tag || 'latest releases' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/snapshots/releases.json
+          git commit -m "chore(data): refresh releases snapshot for ${TAG}"
+          git push
