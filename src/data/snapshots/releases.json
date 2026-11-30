@@ -1,5 +1,76 @@
 [
  {
+  "tag_name": "v1.3.0",
+  "name": "Gridea Pro v1.3.0",
+  "published_at": "2026-11-30T08:51:15Z",
+  "prerelease": false,
+  "draft": false,
+  "html_url": "https://github.com/Gridea-Pro/gridea-pro/releases/tag/v1.3.0",
+  "body": "> 🎉 **v1.3.0 正式版**。自 v1.2.2 起累计 75 个提交，包含 v1.3.0-beta.1、beta.2 的全部内容，以及之后新增的 SEO / AI 可读性能力和一批评论修复。标有 🆕 的条目是 beta.2 之后新增的，从 beta 版升级的用户可以只看这些。\n\n---\n\n## 🎉 亮点速览\n\n1. **全新所见即所得编辑器**：基于 TipTap 重建，替换原来的 Monaco。斜杠命令、气泡菜单、拖拽排序、图片拖拽缩放、Mermaid 图表、数学公式、脚注、折叠块都能直接在正文里编辑；源码模式升级为 CodeMirror，双栏两侧同步滚动。\n2. **界面配色与排版重做**：外观（纯白 / 纸张 / 玻璃）可以和九种强调色自由组合，深浅色模式全覆盖。正文字号和字体可以自定义，行距、标题字阶按比例联动。\n3. **分类有了自己的页面**：每个分类都有独立的文章列表页，新增「所有分类」总览页，分类还可以配封面图。\n4. 🆕 **SEO 与 AI 可读性**：每篇文章可以单独填 SEO 描述；可以设置首页标题和站点 SEO 描述；每次渲染自动生成给 AI 读的 `llms.txt`。\n5. **AI 摘要**：一键生成文章摘要，可以编辑后再插入文首。\n6. **部署与图片**：SFTP / FTP 改为增量同步，只传有变化的文件；上传的图片自动压缩并转成 WebP。\n7. 🆕 **评论管理修复**：Twikoo 评论列表为空、Waline 回复后在文章页看不到、评论里露出 `<p>` 标签等问题都已修复；回复支持 Markdown。\n\n---\n\n## ✨ 新功能\n\n#### 编辑器\n- **TipTap 所见即所得编辑器**：输入 `/` 唤出块类型菜单，选中文字弹出气泡菜单，拖拽手柄调整段落顺序。\n- **图片**：支持拖拽调整大小、编辑弹窗、左中右对齐、点击放大预览。\n- **富内容块**：Mermaid 图表、KaTeX 数学公式、脚注、折叠详情块、代码块语言选择，都可以在正文中直接编辑。\n- **AI 写作**：支持行内 AI 续写和 AI 摘要。摘要在工具栏的「···」菜单里，生成后可编辑，一键插入文首并自动补上摘要分隔符。\n- **工具栏控件**：颜色、字号、标题字号、对齐方式；对齐信息与 Markdown 来回切换不会丢失。\n- **面板**：快捷键面板、表情面板（搜索 + 分类 + 最近使用）、表格菜单。\n- **Markdown 扩展语法**：`==高亮==`、`^上标^`、`~下标~` 在编辑和发布时都生效；新增智能引号转换。\n- **CodeMirror 源码模式**：链接、图片、表情、AI 润色等工具栏功能在源码模式下同样可用。\n- **字数统计与阅读时长**：移到标题下方的信息行。\n\n#### 界面与外观\n- **配色体系重做**：「外观 × 强调色」的组合替代原来的 6 套固定主题，旧设置会自动迁移。深色模式下每套配色单独设计，不再是浅色的简单反转。\n- **正文字号与字体**：偏好设置中可以选 14–20 号字号和多款中文字体。\n- **代码高亮跟随主题配色**：此前深色模式下代码块没有高亮。\n\n#### 分类\n- **分类文章页**：每个分类有独立页面，支持分页。\n- **分类总览页**：新增 `/categories/`，列出全部分类和各自的篇数。\n- **分类封面**：在分类管理中上传封面，会显示在总览页和分类页上。通过 MCP 建分类时也可以指定封面。\n- **分类地址路径可配置**，与文章、标签的地址路径设置一致。\n- **分类页进入站点地图**；菜单管理新增「分类」预设入口。\n\n#### 🆕 SEO 与 AI 可读性\n- **文章 SEO 描述**：文章设置中新增「SEO 描述」，显示在搜索结果和链接分享卡片里；留空则使用文章摘要。通过 MCP 写文章时也可以设置。\n- **首页标题**：SEO 设置中可以单独设置首页标题，会覆盖主题模板的标题，换主题也不丢失。\n- **站点 SEO 描述**：专门给搜索引擎和分享卡片看的站点描述，与页面上展示的站点标语分开填写。\n- **列表页自动生成描述**：标签、分类、归档等列表页会按页面实际内容生成描述，不再共用同一句站点描述。\n- **自动生成 llms.txt**：每次渲染自动生成给 AI 读的站点导航，文章按分类分组并附摘要。可以填写补充说明，也可以把与站点主题关系不大的分类标为「可跳过」。\n- **站点 `static` 目录原样发布**：站点目录下 `static` 文件夹里的文件会原样发布到网站根目录，适合放验证文件、自己写的 `llms.txt` 等；删掉源文件后，下次发布会自动清理。\n- **Google 验证支持 HTML 文件方式**：在 Google Search Console 设置项里填入 `googleXXXX.html` 文件名，会自动生成验证文件。\n- **分享卡片与结构化数据更规范**：分享图片补全为带域名的完整地址，社交平台能正确抓取；文章作者改用「网站作者」，不再把博客名当作作者名。\n\n#### 主题\n- **8 个内置主题补齐分类模板**：simple、notes、fly、amore、amore-jinja2、inotes、letters、flavor。\n- **第三方主题自动兜底**：主题没有提供分类页模板时，会借用它的标签页样式渲染，并在界面上给出提示。\n- **内置主题增量更新**：新版本给内置主题新增的模板文件，会在启动时补进已有站点；你改过的文件不会被覆盖。\n- 🆕 **主题开发：推荐阅读**：文章页模板可以直接使用 `post.relatedPosts`，引擎按内容相似度为每篇文章算出最多 4 篇相关文章。\n- 🆕 **主题开发：独立页面**：主题 `templates/pages/` 下的模板会生成到网站的同名地址（如 `templates/pages/about.html` → `/about/`），可以使用全站数据，并自动进入站点地图。\n\n#### 部署与图片\n- **SFTP / FTP 增量同步**：没有变化的文件跳过上传；只删除自己上传过的文件，手动放置的 CNAME、`.well-known` 等不受影响。（#139）\n- **上传图片自动压缩并转换为 WebP**。（#130，PR #132）\n- 🆕 **CDN 加速改进**：发布后自动刷新 jsDelivr 缓存，访客能更快看到新内容；不再上传 `.DS_Store` 等隐藏文件。\n\n---\n\n## ⚠️ 调整\n\n- **编辑器更换**：Monaco 换成了 TipTap（富文本）+ CodeMirror（源码）。原来的隐藏快捷键入口和右侧浮动图标列已移除，功能都收进顶部工具栏。\n- **配色设置迁移**：旧的 6 套主题设置会自动转换为对应的「外观 + 强调色」组合，不需要手动重设。\n- **地址规则放宽**：分类和标签的地址允许使用大写字母；只有真正修改了地址时才校验格式。\n- 🆕 **表情保存为原生表情字符**：编辑器不再把表情保存成 `:smile:` 这样的短码。已经存成短码的旧文章不用修改，发布时会自动显示为表情。（#151，PR #154）\n- 🆕 **Waline 评论配置精简**：去掉了用不到的 AppID / AppKey，Master Key 改为必填（管理评论需要它）。已保存的旧值不受影响。\n\n---\n\n## 🐛 BUG 修复\n\n#### 🆕 评论\n- 修复 Twikoo 评论在客户端始终显示「暂无评论」的问题。（#149，PR #144）\n- 修复在客户端回复评论后，文章页上看不到回复，或回复显示成独立评论的问题（Waline）。\n- 修复评论列表直接显示 `<p>` 等 HTML 标签原文的问题；评论里的链接改为用系统浏览器打开。\n- 修复用 Markdown 写的回复发到 Twikoo / Valine 后，博客上露出 `**` 等符号的问题。\n\n#### 编辑器\n- 🆕 修复表情发布到网站后显示为 `:handshake:` 文字的问题。（#151，PR #154）\n- 🆕 修复 `\\*`、`\\_` 等转义字符保存后丢失，导致文字意外变成斜体或加粗的问题。\n- 修复文章标题字号比正文一级标题还小的问题。\n- 修复有序列表序号缺失、任务列表复选框与光标缺失的问题。\n- 修复插入图片后源码侧变空的问题。\n- 修复快捷键面板透明、表情面板分类不准与上下键导航失效等问题。\n\n#### 分类\n- 修复分类描述在前台完全不显示的问题。\n- 修复分类地址含大写字母时无法保存、导致大量历史分类无法编辑的问题。\n- 修复文章页里的分类链接不跟随「分类地址路径」设置的问题。\n\n#### 主题与渲染\n- 修复主题使用 `.jinja2` / `.j2` 扩展名时分类页兜底失效的问题。\n- 修复 flavor 主题分类总览页在浅色模式下出现整片深色色块的问题。\n- 修复标签链接在特定地址设置下多出一个斜杠的问题；修复菜单「标签」预设链接指向 404 的问题。\n- 🆕 修复 inotes 主题的评论配置字段。（PR #153）\n\n#### 界面\n- 🆕 修复主题设置、SEO 设置、PWA 设置、分类编辑等处的上传、增减、重置按钮图标显示为空白的问题。（PR #145）\n\n#### 部署\n- 增量同步加固：删除失败不再误报成功，部署清单原子写入，上传失败自动重传。\n- 修复更新文章时封面图片被清空、源文件被误删的问题。（#127，PR #128）\n\n#### 稳定性与安全\n- 修复 Windows 上含 KaTeX 公式的文章在预览或切换主题时崩溃的问题。（#129）\n- 修复 KaTeX 块级公式多行内容丢失的问题。\n- 一轮安全与容错审计修复：编辑器 XSS 防护、切换站点时的并发数据冲突、构建目录文件误删等。\n- 新增全局错误提示，启动时出现异常会给出明确提示，不再白屏。\n- 🆕 依赖安全升级：前端高危漏洞清零；后端升级 Git、网络、加密等依赖，构建所用的 Go 升级到 1.26.11，漏洞扫描结果为 0。\n\n---\n\n## 📝 已知问题\n\n- 主题设置里的「分类 / 文章 / 标签 URL 路径 → 简洁」选项目前不生效，选择后地址不会变化。\n- 内置主题**已有文件的改进**（不是新增文件）还不会同步到老站点，需要手动删除对应主题后重新获取。\n- 切换站点或主题后，主题的自定义配置可能被另一个站点（主题）的配置覆盖。（#146）\n- 编辑器部分文案在简体中文、英文以外的语言中暂时显示为英文，翻译会在后续版本补齐。\n\n---\n\n## ❤️ 贡献者\n\n感谢本次版本的所有贡献者：\n\n- @Tespera\n- @Bcy2020\n- @wherelse\n- @divertingPan\n\n欢迎为 Gridea Pro 提交代码、主题或翻译，任何 Issue / PR 都可能成为下一个 Release 的一部分。\n\n---\n\n**Full Changelog**: https://github.com/Gridea-Pro/gridea-pro/compare/v1.2.2...v1.3.0\n",
+  "assets": [
+   {
+    "name": "Gridea.Pro_v1.3.0_linux_amd64.AppImage",
+    "size": 34743488,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.0/Gridea.Pro_v1.3.0_linux_amd64.AppImage"
+   },
+   {
+    "name": "Gridea.Pro_v1.3.0_linux_amd64.deb",
+    "size": 34993036,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.0/Gridea.Pro_v1.3.0_linux_amd64.deb"
+   },
+   {
+    "name": "Gridea.Pro_v1.3.0_linux_amd64.rpm",
+    "size": 36102655,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.0/Gridea.Pro_v1.3.0_linux_amd64.rpm"
+   },
+   {
+    "name": "Gridea.Pro_v1.3.0_macos_amd64.dmg",
+    "size": 32869177,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.0/Gridea.Pro_v1.3.0_macos_amd64.dmg"
+   },
+   {
+    "name": "Gridea.Pro_v1.3.0_macos_amd64.zip",
+    "size": 32923553,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.0/Gridea.Pro_v1.3.0_macos_amd64.zip"
+   },
+   {
+    "name": "Gridea.Pro_v1.3.0_macos_arm64.dmg",
+    "size": 30669467,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.0/Gridea.Pro_v1.3.0_macos_arm64.dmg"
+   },
+   {
+    "name": "Gridea.Pro_v1.3.0_macos_arm64.zip",
+    "size": 30657203,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.0/Gridea.Pro_v1.3.0_macos_arm64.zip"
+   },
+   {
+    "name": "Gridea.Pro_v1.3.0_windows_amd64_portable.exe",
+    "size": 51445760,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.0/Gridea.Pro_v1.3.0_windows_amd64_portable.exe"
+   },
+   {
+    "name": "Gridea.Pro_v1.3.0_windows_amd64_setup.exe",
+    "size": 28325826,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.0/Gridea.Pro_v1.3.0_windows_amd64_setup.exe"
+   },
+   {
+    "name": "Gridea.Pro_v1.3.0_windows_arm64_portable.exe",
+    "size": 48802816,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.0/Gridea.Pro_v1.3.0_windows_arm64_portable.exe"
+   },
+   {
+    "name": "Gridea.Pro_v1.3.0_windows_arm64_setup.exe",
+    "size": 26375164,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.0/Gridea.Pro_v1.3.0_windows_arm64_setup.exe"
+   },
+   {
+    "name": "SHA256SUMS",
+    "size": 1143,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.0/SHA256SUMS"
+   }
+  ]
+ },
+ {
   "tag_name": "v1.3.0-beta.2",
   "name": "Gridea Pro v1.3.0-beta.2",
   "published_at": "2026-09-16T10:00:04Z",
