@@ -1,5 +1,76 @@
 [
  {
+  "tag_name": "v1.3.1",
+  "name": "Gridea Pro v1.3.1",
+  "published_at": "2026-12-03T06:57:47Z",
+  "prerelease": false,
+  "draft": false,
+  "html_url": "https://github.com/Gridea-Pro/gridea-pro/releases/tag/v1.3.1",
+  "body": "## ✨ 新功能\n\n#### PWA\n- **iOS 启动画面跟随网站配色**：按 PWA 设置里的背景色和应用图标，为各型号 iPhone、iPad 自动生成启动图。从主屏幕打开网站时不再先闪一下白屏，浅色主题的站点填浅色背景即可得到浅色启动画面。\n\n---\n\n## 🐛 BUG 修复\n\n#### PWA\n- 修复网络卡住时（手机刚解锁、代理还没连上）从主屏幕打开网站长时间白屏的问题：网络 2.5 秒内没响应就先显示缓存中的页面，网络恢复后在后台更新。\n- 修复每次发布新版本后页面缓存被清空、发布后第一次打开没有离线兜底的问题。\n- 修复开启图片 CDN 后，PWA 图标（如添加到主屏幕用的图标）指向 CDN 地址而无法显示的问题。\n- PWA 的主题色、背景色填写不合法时自动退回默认值并给出提示，不再生成浏览器无法识别的配置。\n\n#### 编辑器与 Markdown\n- 修复紧挨中文标点的粗体、删除线不生效的问题，例如 `**一家之言。**很有道理` 会显示成字面星号；编辑器、预览、发布后的网站和评论回复现在显示一致。（PR #160）\n- 修复正文里的 `<`、`>` 保存后被改写成 `&lt;`、`&gt;`，导致 Markdown 源文件难以阅读的问题；同时修复字面写出的 `&lt;` 等实体文本再次打开后被还原成符号的问题。（PR #158）\n\n#### 评论\n- 修复评论管理里博主本人的评论不显示基础配置中上传的头像的问题。（PR #161）\n- 留了邮箱但没有注册 Gravatar / Cravatar 头像的访客，改为显示生成头像，不再是灰色剪影；生成头像的风格也做了统一调整。（PR #161）\n- 修复主题配置里没填域名时，评论回复中缺少站点链接的问题。（PR #161）\n\n#### 启动\n- 修复初次启动（尤其是新建站点、Windows 冷启动）时文章列表等内容偶现空白、需要重启才恢复的问题。（PR #156）\n\n---\n\n## 🔧 其他\n\n- **安全与依赖更新**：应用框架 Wails 升级到 2.17（含一项安全修复），Markdown 渲染、Mermaid 图表（12）、KaTeX 公式（0.19）、MCP 服务等前后端依赖全面升级；已发布网站引用的 KaTeX 样式会自动对齐到新版本。（PR #157、#159）\n- **开发环境**：从源码构建需要 Node.js 22.22 及以上（推荐 24 LTS）。\n\n---\n\n## ❤️ 贡献者\n\n感谢本次版本的所有贡献者：\n\n- @Tespera\n- @divertingPan\n\n欢迎为 Gridea Pro 提交代码、主题或翻译，任何 Issue / PR 都可能成为下一个 Release 的一部分。\n\n---\n\n**Full Changelog**: https://github.com/Gridea-Pro/gridea-pro/compare/v1.3.0...v1.3.1\n",
+  "assets": [
+   {
+    "name": "Gridea.Pro_v1.3.1_linux_amd64.AppImage",
+    "size": 36766912,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.1/Gridea.Pro_v1.3.1_linux_amd64.AppImage"
+   },
+   {
+    "name": "Gridea.Pro_v1.3.1_linux_amd64.deb",
+    "size": 37048430,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.1/Gridea.Pro_v1.3.1_linux_amd64.deb"
+   },
+   {
+    "name": "Gridea.Pro_v1.3.1_linux_amd64.rpm",
+    "size": 38147358,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.1/Gridea.Pro_v1.3.1_linux_amd64.rpm"
+   },
+   {
+    "name": "Gridea.Pro_v1.3.1_macos_amd64.dmg",
+    "size": 34745106,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.1/Gridea.Pro_v1.3.1_macos_amd64.dmg"
+   },
+   {
+    "name": "Gridea.Pro_v1.3.1_macos_amd64.zip",
+    "size": 34807889,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.1/Gridea.Pro_v1.3.1_macos_amd64.zip"
+   },
+   {
+    "name": "Gridea.Pro_v1.3.1_macos_arm64.dmg",
+    "size": 32369656,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.1/Gridea.Pro_v1.3.1_macos_arm64.dmg"
+   },
+   {
+    "name": "Gridea.Pro_v1.3.1_macos_arm64.zip",
+    "size": 32380159,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.1/Gridea.Pro_v1.3.1_macos_arm64.zip"
+   },
+   {
+    "name": "Gridea.Pro_v1.3.1_windows_amd64_portable.exe",
+    "size": 54608384,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.1/Gridea.Pro_v1.3.1_windows_amd64_portable.exe"
+   },
+   {
+    "name": "Gridea.Pro_v1.3.1_windows_amd64_setup.exe",
+    "size": 29651794,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.1/Gridea.Pro_v1.3.1_windows_amd64_setup.exe"
+   },
+   {
+    "name": "Gridea.Pro_v1.3.1_windows_arm64_portable.exe",
+    "size": 51886080,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.1/Gridea.Pro_v1.3.1_windows_arm64_portable.exe"
+   },
+   {
+    "name": "Gridea.Pro_v1.3.1_windows_arm64_setup.exe",
+    "size": 27612168,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.1/Gridea.Pro_v1.3.1_windows_arm64_setup.exe"
+   },
+   {
+    "name": "SHA256SUMS",
+    "size": 1143,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.1/SHA256SUMS"
+   }
+  ]
+ },
+ {
   "tag_name": "v1.3.0",
   "name": "Gridea Pro v1.3.0",
   "published_at": "2026-11-30T08:51:15Z",
