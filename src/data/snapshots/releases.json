@@ -1,5 +1,76 @@
 [
  {
+  "tag_name": "v1.3.2",
+  "name": "Gridea Pro v1.3.2",
+  "published_at": "2026-12-10T08:13:49Z",
+  "prerelease": false,
+  "draft": false,
+  "html_url": "https://github.com/Gridea-Pro/gridea-pro/releases/tag/v1.3.2",
+  "body": "## ✨ 新功能\n\n#### 文章\n- **中文标题有了可读的锚点**：标题链接从 `#heading-1` 这类编号变成 `#核心结论` 这样的原文，增删其他标题也不会漂移。同名标题依次加 `-1`、`-2`。（#137 / PR #166）\n- **自动生成文章目录**：引擎按正文标题生成目录（h1–h4，按层级嵌套），notes、inotes 主题的文章页右侧会显示目录，可在主题设置中关闭；沿用 Gridea 原有的目录结构，已带目录样式的第三方主题同样生效。（#137 / PR #166）\n\n---\n\n## ⚠️ 调整\n\n- **主题设置改为按主题分开保存**：主题设置现在存放在站点目录的 `config/theme_setting.json`，分为所有主题共用的配置（选择主题、基础配置、个性化）和每个主题各自的自定义配置。升级后首次打开会自动从原来的 `config/config.json` 迁移，原文件保留不动，退回旧版本时仍可正常使用。（#146 / PR #169）\n- **已有文章的标题锚点会变化一次**：旧的 `#heading-1` 形式的链接会失效，外部引用了这类锚点的需要更新。（PR #166）\n- **分类网址不再提供「精简」选项**：该选项此前没有生效；为避免悄悄改掉已有站点的分类网址，改为固定使用前缀。（PR #168）\n- **内置主题撤下 Sonnet**：该主题只有友链页，选中后整个站点无法生成，完善后会再发布。已经在用的站点不受影响。（PR #167）\n\n---\n\n## 🐛 BUG 修复\n\n#### 主题\n- 修复切换站点或主题后，主题的自定义配置被其他主题的值覆盖、手工配置丢失的问题。现在各主题的配置互不影响，换回来保持原样；第一次切到某个主题时，只带过去它能识别的设置项。（#146 / PR #169）\n- fly、notes、inotes、simple 四个内置主题补上闪念页和友链页，不再 404。主题缺少某个页面而菜单又指向它时，生成网站时会给出提示。（#133 / PR #171）\n- 修复 letters 主题的文章正文、关于页、闪念显示成 HTML 源码的问题。（PR #166）\n- amore 两个版本移除首页自带的结构化数据，统一由应用的 SEO 设置生成，避免重复和内容不一致。（PR #162）\n\n#### 网址与页面\n- 修复文章、标签网址选择「精简」后不生效的问题：现在文章、标签页直接放在网站根目录，预览、发布、站点地图和 RSS 都按此生成；旧网址自动跳转到新网址；与已有页面重名的文章或标签会跳过并提示。（#140 / PR #168）\n- 修复置顶一篇旧文章后，归档页年份顺序错乱的问题：归档页始终按发布时间倒序，置顶只影响首页和博客列表页。（#134 / PR #165）\n\n#### 编辑器与图片\n- 修复开启图床后，编辑器里插入的图片没有上传到图床的问题：选择文件、粘贴、拖入三种方式都按设置决定存本地还是传图床；多张图片逐张上传，一张失败只提示这一张并说明原因，不再插入空图片。（#113 / PR #170）\n- 修复图文混排、粗体或斜体里带行内代码时，在该段落编辑导致整个编辑器崩溃的问题；被链接包裹的图片保存后不再丢失链接。（PR #163）\n- 修复表格单元格里以反斜杠结尾的代码（如 `C:\\dir\\`）导致整行被并成一格、且每次保存继续变形的问题。（PR #162）\n\n#### 发布\n- 修复多平台发布时，一个平台的自定义域名被一起发布到其他平台的问题；清空 GitHub 自定义域名后，旧域名文件也会在下次发布时删除。用户自己放的 CNAME 文件不受影响。（#115 / PR #164）\n\n---\n\n## 🔧 其他\n\n- **安全加固**：SFTP 设置页「测试连接」与发布一样校验服务器指纹；修复第三方登录回调页的跨站脚本风险；本地图片读取与预览服务限定在站点目录内。（PR #162）\n\n---\n\n## ❤️ 贡献者\n\n感谢本次版本的所有贡献者：\n\n- @Tespera\n\n也感谢 @Aunzey、@wherelse、@braumhuang、@golly-7 提交 Issue 并帮助定位问题。欢迎为 Gridea Pro 提交代码、主题或翻译，任何 Issue / PR 都可能成为下一个 Release 的一部分。\n\n---\n\n**Full Changelog**: https://github.com/Gridea-Pro/gridea-pro/compare/v1.3.1...v1.3.2\n",
+  "assets": [
+   {
+    "name": "Gridea.Pro_v1.3.2_linux_amd64.AppImage",
+    "size": 36799680,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.2/Gridea.Pro_v1.3.2_linux_amd64.AppImage"
+   },
+   {
+    "name": "Gridea.Pro_v1.3.2_linux_amd64.deb",
+    "size": 37079660,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.2/Gridea.Pro_v1.3.2_linux_amd64.deb"
+   },
+   {
+    "name": "Gridea.Pro_v1.3.2_linux_amd64.rpm",
+    "size": 38207418,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.2/Gridea.Pro_v1.3.2_linux_amd64.rpm"
+   },
+   {
+    "name": "Gridea.Pro_v1.3.2_macos_amd64.dmg",
+    "size": 34782270,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.2/Gridea.Pro_v1.3.2_macos_amd64.dmg"
+   },
+   {
+    "name": "Gridea.Pro_v1.3.2_macos_amd64.zip",
+    "size": 34837486,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.2/Gridea.Pro_v1.3.2_macos_amd64.zip"
+   },
+   {
+    "name": "Gridea.Pro_v1.3.2_macos_arm64.dmg",
+    "size": 32412907,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.2/Gridea.Pro_v1.3.2_macos_arm64.dmg"
+   },
+   {
+    "name": "Gridea.Pro_v1.3.2_macos_arm64.zip",
+    "size": 32400654,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.2/Gridea.Pro_v1.3.2_macos_arm64.zip"
+   },
+   {
+    "name": "Gridea.Pro_v1.3.2_windows_amd64_portable.exe",
+    "size": 54551552,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.2/Gridea.Pro_v1.3.2_windows_amd64_portable.exe"
+   },
+   {
+    "name": "Gridea.Pro_v1.3.2_windows_amd64_setup.exe",
+    "size": 29690068,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.2/Gridea.Pro_v1.3.2_windows_amd64_setup.exe"
+   },
+   {
+    "name": "Gridea.Pro_v1.3.2_windows_arm64_portable.exe",
+    "size": 51814912,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.2/Gridea.Pro_v1.3.2_windows_arm64_portable.exe"
+   },
+   {
+    "name": "Gridea.Pro_v1.3.2_windows_arm64_setup.exe",
+    "size": 27626165,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.2/Gridea.Pro_v1.3.2_windows_arm64_setup.exe"
+   },
+   {
+    "name": "SHA256SUMS",
+    "size": 1143,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.3.2/SHA256SUMS"
+   }
+  ]
+ },
+ {
   "tag_name": "v1.3.1",
   "name": "Gridea Pro v1.3.1",
   "published_at": "2026-12-03T06:57:47Z",
