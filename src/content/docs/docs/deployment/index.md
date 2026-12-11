@@ -12,16 +12,21 @@ Gridea Pro 生成的是纯静态 HTML 文件，可以部署到任何支持静态
 | [GitHub Pages](/docs/deployment/github-pages/) | 免费 | 支持 | 支持 | 自动 | 有限 | 低 |
 | [Vercel](/docs/deployment/vercel/) | 免费套餐 | 支持 | 支持 | 自动 | 全球 | 低 |
 | [Netlify](/docs/deployment/netlify/) | 免费套餐 | 支持 | 支持 | 自动 | 全球 | 低 |
+| [Cloudflare](/docs/deployment/cloudflare/) | 免费套餐 | 支持 | 支持 | 自动 | 全球 | 低 |
+| [腾讯云 EdgeOne Pages](/docs/deployment/edgeone/) | 免费套餐 | 支持 | 需在控制台绑定 | 自动 | 国内与亚太 | 低 |
+| [阿里云 ESA Pages](/docs/deployment/esa/) | 免费套餐 | 不支持（AccessKey） | 支持（必须） | 自动 | 国内与全球 | 中 |
 | [Gitee Pages](/docs/deployment/gitee/) | 免费 | 支持 | 支持 | 手动 | 国内 | 低 |
 | [Coding Pages](/docs/deployment/coding/) | 免费 | 不支持 | 支持 | 自动 | 国内 | 中 |
 | [自定义服务器](/docs/deployment/custom-server/) | 取决于服务器 | 不适用 | 完全掌控 | 需配置 | 需配置 | 中-高 |
 
 :::tip
-GitHub / Gitee / Netlify / Vercel 四个平台都支持 **OAuth 一键授权**，免去了手动创建 Token、复制粘贴的环节。推荐首次配置时直接走 OAuth，详见 [OAuth 授权总览](/docs/deployment/oauth/)。
+GitHub / Gitee / Netlify / Vercel / Cloudflare / EdgeOne 六个平台都支持 **OAuth 一键授权**，免去了手动创建 Token、复制粘贴的环节。推荐首次配置时直接走 OAuth，详见 [OAuth 授权总览](/docs/deployment/oauth/)。
 :::
 
 :::tip
-对于大多数个人博客，GitHub Pages 是最简单的起步方案。如果需要更快的全球访问速度，推荐 Vercel 或 Netlify。
+对于大多数个人博客，GitHub Pages 是最简单的起步方案。如果需要更快的全球访问速度，推荐 Cloudflare、Vercel 或 Netlify；读者主要在国内时，可以考虑 EdgeOne Pages 或阿里云 ESA。
+
+可以同时启用多个平台，Gridea Pro 部署时会并行上传到所有已启用的平台，内容与线上一致的平台自动跳过。
 :::
 
 ## 通用部署流程

@@ -3,7 +3,7 @@ title: OAuth 授权总览
 description: Gridea Pro 在"设置 > 网络"中提供 OAuth 一键授权，自动完成令牌获取、仓库创建与配置回填。本文介绍其工作原理、各平台差异、取消授权方式与安全说明。
 ---
 
-从 Gridea Pro 新版开始，**设置 > 网络** 为 GitHub、Gitee、Netlify、Vercel 四个平台提供了原生的 OAuth 一键授权，免去"去官网复制 Token → 粘回来 → 手填仓库 / 分支 / 域名"的繁琐流程。
+从 Gridea Pro 新版开始，**设置 > 网络** 为 GitHub、Gitee、Netlify、Vercel、Cloudflare、EdgeOne Pages 六个平台提供了原生的 OAuth 一键授权，免去"去官网复制 Token → 粘回来 → 手填仓库 / 分支 / 域名"的繁琐流程。
 
 本页先解释 OAuth 模式的整体工作机制，再给出各平台的差异对照。如果你只关心某个平台的操作步骤，也可以直接跳转到：
 
@@ -11,6 +11,8 @@ description: Gridea Pro 在"设置 > 网络"中提供 OAuth 一键授权，自�
 - [Gitee Pages OAuth 授权](/docs/deployment/gitee/#使用-oauth-授权推荐)
 - [Netlify OAuth 授权](/docs/deployment/netlify/#使用-oauth-授权)
 - [Vercel OAuth 授权](/docs/deployment/vercel/#使用-oauth-授权)
+- [Cloudflare 授权登录](/docs/deployment/cloudflare/#使用授权登录推荐)
+- [EdgeOne Pages 登录授权](/docs/deployment/edgeone/#使用登录授权推荐)
 
 ## 哪些平台支持 OAuth？
 
@@ -20,6 +22,9 @@ description: Gridea Pro 在"设置 > 网络"中提供 OAuth 一键授权，自�
 | **Gitee Pages** | 支持 | 支持 | 支持 | 支持 |
 | **Netlify** | 支持 | 支持 | 不涉及 | 不涉及（Site ID 需手填） |
 | **Vercel** | 支持 | 支持 | 不涉及 | 项目名 / 域名自动回填 |
+| **Cloudflare** | 支持 | 支持 | 不涉及 | 项目名 / 默认网址自动回填 |
+| **EdgeOne Pages** | 支持 | 支持 | 不涉及 | 项目名 / 默认网址自动回填 |
+| **阿里云 ESA** | 不支持 | AccessKey | 不涉及 | 不涉及 |
 | **Coding Pages** | 不支持 | 支持 | 不支持 | 不支持 |
 | **SFTP / FTP** | 不适用 | 账号密码或密钥 | 不适用 | 不适用 |
 
