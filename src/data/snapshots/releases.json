@@ -1,5 +1,76 @@
 [
  {
+  "tag_name": "v1.4.0",
+  "name": "Gridea Pro v1.4.0",
+  "published_at": "2026-12-11T19:49:28Z",
+  "prerelease": false,
+  "draft": false,
+  "html_url": "https://github.com/Gridea-Pro/gridea-pro/releases/tag/v1.4.0",
+  "body": "## 🎉 亮点速览\n\n1. **三个新的部署平台**：Cloudflare、腾讯云 EdgeOne Pages、阿里云 ESA Pages。本机生成网站后直接上传，不需要 GitHub 仓库，也不需要安装命令行工具。Cloudflare 和 EdgeOne 支持授权登录，点一下就能连上。\n2. **多平台部署更快**：所有启用的平台同时部署，总耗时取决于最慢的一家；内容与线上一致的平台自动跳过，不再重复上传。\n3. **关闭窗口不再退出**：Windows / Linux 关闭窗口后收进系统托盘，macOS 隐藏到程序坞；macOS 启动时窗口直接显示在最前面。\n4. **MCP 补齐能力**：AI 通过 MCP 部署时与应用里的「同步」完全一致，还能上传图片、设置封面和置顶、切换主题、修改 SEO 等设置。\n\n---\n\n## ✨ 新功能\n\n#### 部署\n- **Cloudflare**：使用 Cloudflare Workers 的静态资源托管，每次只上传有变化的文件。支持授权登录或手动填写 API 令牌；填写已添加到同一账户的自定义域名后，部署时自动绑定。配置说明见[官网文档](https://gridea.pro/docs/deployment/cloudflare/)。\n- **腾讯云 EdgeOne Pages**：支持授权登录或手动填写 API 令牌，可选择加速区域（含中国大陆的区域需要已备案的自定义域名）。配置说明见[官网文档](https://gridea.pro/docs/deployment/edgeone/)。\n- **阿里云 ESA Pages**：使用只有 ESA 权限的 AccessKey 部署，自定义域名在部署时自动绑定，旧版本自动清理。配置说明见[官网文档](https://gridea.pro/docs/deployment/esa/)。\n- **项目名与网址自动填好**：Cloudflare、EdgeOne 授权后自动起好项目名、填好默认网址；账号里已有同名项目时自动顺延，不会覆盖。\n- **多平台并行部署**：各平台同时上传，部署日志按平台分开显示，并记录每个平台的用时。GitHub、Coding 这类 Git 平台之间仍按顺序执行，互不干扰。\n- **内容未变时跳过**：部署前先比对线上版本，网站内容和线上一致的平台直接跳过。\n\n#### 窗口\n- **系统托盘（Windows / Linux）**：关闭窗口后程序留在托盘，点托盘图标或「显示主窗口」恢复，托盘菜单的「退出」才真正退出。再次打开 Gridea Pro 时会唤出已在运行的窗口，不会开第二个。桌面环境不支持托盘时（部分 Linux），关闭窗口照常退出。\n- **macOS**：启动时窗口直接显示在最前面，启动底色跟随系统深浅色，不再闪白；关闭窗口改为隐藏到程序坞，⌘Q 退出。\n\n#### MCP\n- **部署与应用完全一致**：`deploy_site` 现在部署到所有已启用的平台，平台凭证从系统钥匙串读取，CDN 图片上传、内容未变跳过都和应用里的「同步」一样，部署日志完整返回给 AI。\n- **图片**：新增 `upload_image`，规则与编辑器插图一致——开了图床就传图床，否则存进站点并按设置转成 WebP。\n- **文章**：可以设置封面图、置顶、在列表中隐藏，可以修改发布日期、重命名文件；文章列表补充分类、SEO 描述等信息。\n- **主题**：可以切换主题；新增 `update_theme_custom_config` 修改当前主题的自定义设置。\n- **更多设置**：新增 `get_settings_section` / `update_settings_section`，可读写 SEO、CDN、PWA、图片优化、图床、评论设置。令牌、密码等字段只显示为 `***`，原样写回不会覆盖。\n- **闪念标签**：可以重命名、删除闪念标签。\n- **站点目录**：不设置 `SOURCE_DIR` 时，自动使用应用里当前打开的站点。\n- 渲染时的提示（如主题缺少某个页面模板）会随结果返回给 AI。\n\n---\n\n## ⚠️ 调整\n\n- **站点生成结果更稳定**：站点地图和 RSS 的时间改为取文章的修改时间，离线缓存（sw.js）的版本号改为按内容生成。内容不变时，每次生成的文件完全相同，这也是「内容未变时跳过」的前提。升级后第一次部署，站点地图里的时间会更新一次。\n\n---\n\n## 🐛 BUG 修复\n\n#### MCP\n- 修复 `create_post` 使用已有文章的文件名时，会把原文章整篇覆盖的问题。现在会直接报错；按标题自动生成的文件名重名时自动加序号。\n- 修复 `update_post` 修改分类不生效的问题。\n- 修复 `update_theme_config` 修改主题自定义设置时被静默忽略的问题，现在会引导改用 `update_theme_custom_config`。\n- 修复 MCP 生成的页面带的是开发版版本号，导致应用和 MCP 先后部署同一份内容时被当成有变化、重复上传的问题。\n- 修复通过 MCP 保存的图片不按设置转成 WebP 的问题。\n\n---\n\n## ❤️ 贡献者\n\n感谢本次版本的所有贡献者：\n\n- @Tespera\n\n欢迎为 Gridea Pro 提交代码、主题或翻译，任何 Issue / PR 都可能成为下一个 Release 的一部分。\n\n---\n\n**Full Changelog**: https://github.com/Gridea-Pro/gridea-pro/compare/v1.3.2...v1.4.0\n",
+  "assets": [
+   {
+    "name": "Gridea.Pro_v1.4.0_linux_amd64.AppImage",
+    "size": 37975232,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.4.0/Gridea.Pro_v1.4.0_linux_amd64.AppImage"
+   },
+   {
+    "name": "Gridea.Pro_v1.4.0_linux_amd64.deb",
+    "size": 38239476,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.4.0/Gridea.Pro_v1.4.0_linux_amd64.deb"
+   },
+   {
+    "name": "Gridea.Pro_v1.4.0_linux_amd64.rpm",
+    "size": 39430158,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.4.0/Gridea.Pro_v1.4.0_linux_amd64.rpm"
+   },
+   {
+    "name": "Gridea.Pro_v1.4.0_macos_amd64.dmg",
+    "size": 35112116,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.4.0/Gridea.Pro_v1.4.0_macos_amd64.dmg"
+   },
+   {
+    "name": "Gridea.Pro_v1.4.0_macos_amd64.zip",
+    "size": 35177400,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.4.0/Gridea.Pro_v1.4.0_macos_amd64.zip"
+   },
+   {
+    "name": "Gridea.Pro_v1.4.0_macos_arm64.dmg",
+    "size": 32687079,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.4.0/Gridea.Pro_v1.4.0_macos_arm64.dmg"
+   },
+   {
+    "name": "Gridea.Pro_v1.4.0_macos_arm64.zip",
+    "size": 32706075,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.4.0/Gridea.Pro_v1.4.0_macos_arm64.zip"
+   },
+   {
+    "name": "Gridea.Pro_v1.4.0_windows_amd64_portable.exe",
+    "size": 55204864,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.4.0/Gridea.Pro_v1.4.0_windows_amd64_portable.exe"
+   },
+   {
+    "name": "Gridea.Pro_v1.4.0_windows_amd64_setup.exe",
+    "size": 30766224,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.4.0/Gridea.Pro_v1.4.0_windows_amd64_setup.exe"
+   },
+   {
+    "name": "Gridea.Pro_v1.4.0_windows_arm64_portable.exe",
+    "size": 52411904,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.4.0/Gridea.Pro_v1.4.0_windows_arm64_portable.exe"
+   },
+   {
+    "name": "Gridea.Pro_v1.4.0_windows_arm64_setup.exe",
+    "size": 28687153,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.4.0/Gridea.Pro_v1.4.0_windows_arm64_setup.exe"
+   },
+   {
+    "name": "SHA256SUMS",
+    "size": 1143,
+    "browser_download_url": "https://github.com/Gridea-Pro/gridea-pro/releases/download/v1.4.0/SHA256SUMS"
+   }
+  ]
+ },
+ {
   "tag_name": "v1.3.2",
   "name": "Gridea Pro v1.3.2",
   "published_at": "2026-12-10T08:13:49Z",
