@@ -92,6 +92,7 @@ export default defineConfig({
             { label: 'Netlify', slug: 'docs/deployment/netlify' },
             { label: 'Gitee Pages', slug: 'docs/deployment/gitee' },
             { label: 'Coding Pages', slug: 'docs/deployment/coding' },
+            { label: '阿里云 ESA Pages', translations: { en: 'Alibaba Cloud ESA Pages' }, slug: 'docs/deployment/esa' },
             { label: 'SFTP / FTP', slug: 'docs/deployment/sftp' },
             { label: '自定义服务器', translations: { en: 'Custom Server' }, slug: 'docs/deployment/custom-server' },
           ],
