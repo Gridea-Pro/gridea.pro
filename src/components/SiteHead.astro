@@ -20,7 +20,7 @@ interface Props {
 
 const { lang, title, description, path, alternates, graph = [], ogType = 'website' } = Astro.props;
 const canonical = SITE_URL + path;
-const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...baseGraph(), ...graph] });
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...baseGraph(), ...graph] }).replace(/</g, '\\u003c');
 const hreflangs = alternates ? Object.entries(alternates).filter(([, p]) => p) : [];
 ---
 <meta charset="UTF-8">
