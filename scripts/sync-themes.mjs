@@ -3,7 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { fetchIndex } from '../src/data/theme-index.ts';
 
 const snapshot = new URL('../src/data/snapshots/themes.json', import.meta.url);
-const { data } = await fetchIndex();
+const { data } = await fetchIndex(process.env.GITHUB_TOKEN);
 const next = JSON.stringify(data, null, 2) + '\n';
 if ((await readFile(snapshot, 'utf8')) !== next) {
   await writeFile(snapshot, next);

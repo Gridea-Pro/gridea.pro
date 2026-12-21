@@ -9,7 +9,7 @@ export interface Theme {
 }
 
 const repo = 'Gridea-Pro/gridea-pro-themes';
-const endpoint = `https://cdn.jsdelivr.net/gh/${repo}@main/themes.json`;
+const endpoint = `https://api.github.com/repos/${repo}/contents/themes.json?ref=main`;
 
 export function parseIndex(input: unknown): Theme[] {
   if (!Array.isArray(input) || !input.length) throw new Error('主题索引为空');
@@ -30,8 +30,12 @@ export function parseIndex(input: unknown): Theme[] {
   });
 }
 
-export async function fetchIndex() {
+export async function fetchIndex(token?: string) {
   const response = await fetch(endpoint, {
+    headers: {
+      Accept: 'application/vnd.github.raw+json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
     signal: AbortSignal.timeout(15000),
   });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);

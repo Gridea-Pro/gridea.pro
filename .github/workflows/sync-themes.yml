@@ -23,6 +23,8 @@ jobs:
         with:
           node-version: '24'
       - name: Refresh themes snapshot
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: node --experimental-strip-types scripts/sync-themes.mjs
       - name: Commit only the validated snapshot
         run: |
