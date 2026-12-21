@@ -4,7 +4,7 @@
     "name": "flavor",
     "engine": "Jinja2",
     "description": "A dark editorial theme inspired by modern newsletter platforms. Features cinematic hero sections, compact post cards, and Spectral serif typography.",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "author": "Eliauk",
     "builtIn": true,
     "preview": "https://cdn.jsdelivr.net/gh/Gridea-Pro/gridea-pro-themes@main/themes/flavor-theme/assets/media/preview.png",
@@ -136,7 +136,7 @@
     "name": "Cactus",
     "engine": "Jinja2",
     "description": "🌵 优雅简洁的暗色 Hacker 风主题。等宽字体、仙人掌绿点缀、# 前缀标题，复刻自 Seevil/cactus（Typecho），追溯至 probberechts/hexo-theme-cactus。新增亮色模式与 Gridea Pro 全特性支持。",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "Eliauk",
     "builtIn": false,
     "preview": "https://cdn.jsdelivr.net/gh/Gridea-Pro/gridea-pro-themes@main/themes/cactus/assets/media/preview.png",
@@ -176,6 +176,17 @@
     "url": "https://github.com/Gridea-Pro/gridea-pro-themes/tree/main/themes/Chirpy-Gridea"
   },
   {
+    "dir": "clarity",
+    "name": "Clarity",
+    "engine": "Jinja2",
+    "description": "Clarity — 注重阅读体验的三栏博客主题：左侧导航 + 主内容区 + 右侧小组件，精选文章横滑封面、封面右置渐隐的文章卡、浅/系统/深三态切换。源自 Halo 主题 theme-clarity（Handsome&纸鹿&呀哈喽，移植自纸鹿 blog-v3，GPL-3.0），由 Loria 移植到 Gridea Pro，补齐全局搜索、闪念热力图与全套页面及相册/追番/装备/游戏库/朋友圈/评论墙特殊页（外部 JSON 数据源）。GPL-3.0。",
+    "version": "1.0.0",
+    "author": "Loria",
+    "builtIn": false,
+    "preview": "https://cdn.jsdelivr.net/gh/Gridea-Pro/gridea-pro-themes@main/themes/clarity/assets/media/preview.png",
+    "url": "https://github.com/Gridea-Pro/gridea-pro-themes/tree/main/themes/clarity"
+  },
+  {
     "dir": "clover",
     "name": "Clover",
     "engine": "Jinja2",
@@ -185,6 +196,17 @@
     "builtIn": false,
     "preview": "https://cdn.jsdelivr.net/gh/Gridea-Pro/gridea-pro-themes@main/themes/clover/assets/media/preview.png",
     "url": "https://github.com/Gridea-Pro/gridea-pro-themes/tree/main/themes/clover"
+  },
+  {
+    "dir": "dawning",
+    "name": "Dawning",
+    "engine": "Jinja2",
+    "description": "Dawning（缉熙）——按源码移植的技术笔记本式博客主题：中文书式衬线排版与等宽测量值两种声音，阅读时长画成共享刻度上的尺寸线，栏目以矿物颜料区分，朱红印章只作落款。田字格站名与竖排题款、文章章首居中开篇、目录瀑布图、节号田字格与分段链、三线表、代码行号与复制、深浅双色。源自 WeiGuang-2099 的缉熙博客（Astro 手写主题），由 Loria 移植到 Gridea Pro。",
+    "version": "1.0.0",
+    "author": "Loria",
+    "builtIn": false,
+    "preview": "https://cdn.jsdelivr.net/gh/Gridea-Pro/gridea-pro-themes@main/themes/dawning/assets/media/preview.png",
+    "url": "https://github.com/Gridea-Pro/gridea-pro-themes/tree/main/themes/dawning"
   },
   {
     "dir": "earth",
@@ -235,7 +257,7 @@
     "name": "Gazette",
     "engine": "Jinja2",
     "description": "Editorial 编辑感博客主题。衬线体全局 + 暖奶油底 + 桑红重点 + 等宽数字 + 发丝分割线 + 开篇 drop cap。手写 CSS，无 Tailwind，无外部字体依赖，支持深浅模式。",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "Eliauk",
     "builtIn": false,
     "preview": "https://cdn.jsdelivr.net/gh/Gridea-Pro/gridea-pro-themes@main/themes/gazette/assets/media/preview.png",
@@ -251,6 +273,17 @@
     "builtIn": false,
     "preview": "https://cdn.jsdelivr.net/gh/Gridea-Pro/gridea-pro-themes@main/themes/gridea-pro-theme-phantom/assets/media/preview.png",
     "url": "https://github.com/Gridea-Pro/gridea-pro-themes/tree/main/themes/gridea-pro-theme-phantom"
+  },
+  {
+    "dir": "gui",
+    "name": "Gui",
+    "engine": "Jinja2",
+    "description": "归 Gui — 传统水墨风格博客主题。宣纸底色、墨色层次与朱红点缀：首页书法题字与诗词、水墨山水、编号分区、首篇大图、装裱框封面、瞬间时间线与图库。源自 EduardoQian 的 Halo 主题 halo-theme-gui（GPL-3.0），由 Loria 移植到 Gridea Pro，补齐深浅模式、全局搜索与全套页面（博客列表/归档/闪念热力图/标签/分类/友链/关于/图库/404）及评论挂载。GPL-3.0。",
+    "version": "1.0.0",
+    "author": "Loria",
+    "builtIn": false,
+    "preview": "https://cdn.jsdelivr.net/gh/Gridea-Pro/gridea-pro-themes@main/themes/gui/assets/media/preview.png",
+    "url": "https://github.com/Gridea-Pro/gridea-pro-themes/tree/main/themes/gui"
   },
   {
     "dir": "hello-friend",
@@ -328,6 +361,17 @@
     "builtIn": false,
     "preview": "https://cdn.jsdelivr.net/gh/Gridea-Pro/gridea-pro-themes@main/themes/kehua/assets/media/preview.png",
     "url": "https://github.com/Gridea-Pro/gridea-pro-themes/tree/main/themes/kehua"
+  },
+  {
+    "dir": "lapis",
+    "name": "Lapis",
+    "engine": "Jinja2",
+    "description": "Lapis — 蓝色调的清爽单栏博客主题。居中大标题页眉、蓝色胶囊菜单、悬停浮起的文章卡片、蓝底白字的二级标题与衬线正文。源自 YiNNx 的 Typora 主题 Lapis，经 Azite 移植为 Halo 主题 halo-theme-lapis（GPL-3.0），由 Loria 移植到 Gridea Pro，补齐深浅模式手动切换、全局搜索与全套页面（博客列表/归档/闪念热力图/标签/分类/友链/关于/404）及评论挂载。GPL-3.0。",
+    "version": "1.0.0",
+    "author": "Loria",
+    "builtIn": false,
+    "preview": "https://cdn.jsdelivr.net/gh/Gridea-Pro/gridea-pro-themes@main/themes/lapis/assets/media/preview.png",
+    "url": "https://github.com/Gridea-Pro/gridea-pro-themes/tree/main/themes/lapis"
   },
   {
     "dir": "liushen",
@@ -444,7 +488,7 @@
     "name": "Paper",
     "engine": "Jinja2",
     "description": "A simple, clean, flexible blog theme. Jinja2 port of the Hugo Paper theme by @nanxiaobei. Light/dark mode, Tailwind CSS, typography-focused.",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "Eliauk",
     "builtIn": false,
     "preview": "https://cdn.jsdelivr.net/gh/Gridea-Pro/gridea-pro-themes@main/themes/paper/assets/media/preview.png",
@@ -517,6 +561,28 @@
     "url": "https://github.com/Gridea-Pro/gridea-pro-themes/tree/main/themes/skyblog"
   },
   {
+    "dir": "solace",
+    "name": "Solace",
+    "engine": "Jinja2",
+    "description": "Solace — 暖纸、画框与晨光的画廊式博客主题：3:2 白色边衬画框、柔和大地色、衬线排版，首页个人介绍与最近文章卡片，另有旅行手帐与创意应用两个特殊页（可配置外部 JSON 数据源）。灵感源自 Lin 的博客「宁静与光」的氛围，由 Loria 原创实现，未使用原站任何图片、文案或代码，MIT。深浅三态、全局搜索、闪念热力图。",
+    "version": "1.0.0",
+    "author": "Loria",
+    "builtIn": false,
+    "preview": "https://cdn.jsdelivr.net/gh/Gridea-Pro/gridea-pro-themes@main/themes/solace/assets/media/preview.png",
+    "url": "https://github.com/Gridea-Pro/gridea-pro-themes/tree/main/themes/solace"
+  },
+  {
+    "dir": "sora",
+    "name": "Sora",
+    "engine": "Jinja2",
+    "description": "Sora「穹」— 一切从简的极简博客主题：黑白灰打底、品红主色 #82045b，衬线标题 + 等宽元信息，首页大头像 Hero + 渐隐封面文章卡，文章页带目录、时效提示与 CC 许可卡。源自 Halo 主题 halo-theme-sora（Liksone，GPL-3.0），由 Loria 移植到 Gridea Pro，补齐暗色模式、全局搜索、闪念热力图与全套页面。GPL-3.0。",
+    "version": "1.0.0",
+    "author": "Loria",
+    "builtIn": false,
+    "preview": "https://cdn.jsdelivr.net/gh/Gridea-Pro/gridea-pro-themes@main/themes/sora/assets/media/preview.png",
+    "url": "https://github.com/Gridea-Pro/gridea-pro-themes/tree/main/themes/sora"
+  },
+  {
     "dir": "sora-to-ki",
     "name": "Sora to Ki",
     "engine": "Jinja2",
@@ -548,6 +614,17 @@
     "builtIn": false,
     "preview": "https://cdn.jsdelivr.net/gh/Gridea-Pro/gridea-pro-themes@main/themes/uranus/assets/media/preview.png",
     "url": "https://github.com/Gridea-Pro/gridea-pro-themes/tree/main/themes/uranus"
+  },
+  {
+    "dir": "vahlok",
+    "name": "Vahlok",
+    "engine": "Jinja2",
+    "description": "Vahlok — 暗金古典的个人博客主题。左侧栏站名与衬线导航、烛光晕与金色线稿背景、无封面的随笔列表、文章页三段式金色分隔图与瞬间时间轴。源自 Azite 的 Halo 主题 halo-theme-vahlok（GPL-3.0），由 Loria 移植到 Gridea Pro，补齐亮色模式（暖纸面推导）、全局搜索与全套页面（博客列表/归档/闪念热力图/标签/分类/友链/关于/404）及评论挂载。GPL-3.0。",
+    "version": "1.0.0",
+    "author": "Loria",
+    "builtIn": false,
+    "preview": "https://cdn.jsdelivr.net/gh/Gridea-Pro/gridea-pro-themes@main/themes/vahlok/assets/media/preview.png",
+    "url": "https://github.com/Gridea-Pro/gridea-pro-themes/tree/main/themes/vahlok"
   },
   {
     "dir": "vapor",
