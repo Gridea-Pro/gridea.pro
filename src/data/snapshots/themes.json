@@ -297,6 +297,17 @@
     "url": "https://github.com/Gridea-Pro/gridea-pro-themes/tree/main/themes/hello-friend"
   },
   {
+    "dir": "hingle",
+    "name": "Hingle",
+    "engine": "Jinja2",
+    "description": "Hingle — 简洁大气的个人博客主题：固定顶栏居中菜单、50em 窄栏、首页大标题+斜体寄语、标题下划线文章列表、右侧文章目录，含夜间模式。源自 Halo 主题 halo-theme-hingle2.0（PedroNull，最初出处 Hexo Hingle / Dreamer-Paul，MIT），由 Loria 移植到 Gridea Pro，补齐全局搜索、闪念热力图、相册特殊页与全套页面。MIT。",
+    "version": "1.0.0",
+    "author": "Loria",
+    "builtIn": false,
+    "preview": "https://cdn.jsdelivr.net/gh/Gridea-Pro/gridea-pro-themes@main/themes/hingle/assets/media/preview.png",
+    "url": "https://github.com/Gridea-Pro/gridea-pro-themes/tree/main/themes/hingle"
+  },
+  {
     "dir": "iemo",
     "name": "iEmo",
     "engine": "Jinja2",
@@ -317,6 +328,17 @@
     "builtIn": false,
     "preview": "https://cdn.jsdelivr.net/gh/Gridea-Pro/gridea-pro-themes@main/themes/initial/assets/media/preview.png",
     "url": "https://github.com/Gridea-Pro/gridea-pro-themes/tree/main/themes/initial"
+  },
+  {
+    "dir": "inkstone",
+    "name": "Inkstone",
+    "engine": "Jinja2",
+    "description": "Inkstone（砚）— 为长文阅读、慢速写作、中英排版而生的极简主题：220px 右对齐粘性侧栏、暖白纸面+朱砂红、15px/1.7 衬线 prose、右缘 Notion 刻度 TOC、沉浸阅读、⌘K 搜索、双语 UI、可选文章小人（16 套节日皮肤按日期自动换装）。源自 Hugo 主题 Inkstone（Jason/BerBai，MIT），由 Loria 移植到 Gridea Pro，补齐闪念热力图、友链、分类与全套页面。MIT。",
+    "version": "1.0.0",
+    "author": "Loria",
+    "builtIn": false,
+    "preview": "https://cdn.jsdelivr.net/gh/Gridea-Pro/gridea-pro-themes@main/themes/inkstone/assets/media/preview.png",
+    "url": "https://github.com/Gridea-Pro/gridea-pro-themes/tree/main/themes/inkstone"
   },
   {
     "dir": "inotes-gai",
@@ -405,6 +427,17 @@
     "builtIn": false,
     "preview": "https://cdn.jsdelivr.net/gh/Gridea-Pro/gridea-pro-themes@main/themes/mars/assets/media/preview.png",
     "url": "https://github.com/Gridea-Pro/gridea-pro-themes/tree/main/themes/mars"
+  },
+  {
+    "dir": "material",
+    "name": "Material",
+    "engine": "Jinja2",
+    "description": "Material — Material Design 卡片风个人博客主题（Paradox 方案）：左侧抽屉导航、首页 daily-pic + something-else 双卡与粉色搜索 FAB、右侧 Amos 小工具栏、大封面文章卡，含图库/豆瓣/装备特殊页。源自 Halo 主题 halo-theme-material（困困鱼，最初出处 Hexo hexo-theme-material / iblh，GPL-3.0），由 Loria 移植到 Gridea Pro，补齐全局搜索、闪念热力图、暗色模式与全套页面。GPL-3.0。",
+    "version": "1.0.0",
+    "author": "Loria",
+    "builtIn": false,
+    "preview": "https://cdn.jsdelivr.net/gh/Gridea-Pro/gridea-pro-themes@main/themes/material/assets/media/preview.png",
+    "url": "https://github.com/Gridea-Pro/gridea-pro-themes/tree/main/themes/material"
   },
   {
     "dir": "meaword",
@@ -603,6 +636,17 @@
     "builtIn": false,
     "preview": "https://cdn.jsdelivr.net/gh/Gridea-Pro/gridea-pro-themes@main/themes/stack/assets/media/preview.png",
     "url": "https://github.com/Gridea-Pro/gridea-pro-themes/tree/main/themes/stack"
+  },
+  {
+    "dir": "terminal",
+    "name": "Terminal",
+    "engine": "Jinja2",
+    "description": "Terminal — 简洁复古的终端风个人博客主题：深色 logo 块+竖条纹页头、方形功能按钮（搜索/配色/外观/像素）、红框打字公告、虚线标题文章列表、等宽字体，含 12 套配色方案与作品特殊页。源自 Halo 主题 halo-theme-terminal（Erzbir，最初出处 Hugo Terminal / panr，MIT），由 Loria 移植到 Gridea Pro，补齐全局搜索、闪念热力图与全套页面。MIT。",
+    "version": "1.0.0",
+    "author": "Loria",
+    "builtIn": false,
+    "preview": "https://cdn.jsdelivr.net/gh/Gridea-Pro/gridea-pro-themes@main/themes/terminal/assets/media/preview.png",
+    "url": "https://github.com/Gridea-Pro/gridea-pro-themes/tree/main/themes/terminal"
   },
   {
     "dir": "uranus",
