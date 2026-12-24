@@ -2,10 +2,17 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
+import { unified } from '@astrojs/markdown-remark';
 
 export default defineConfig({
   site: 'https://gridea.pro',
   output: 'static',
+  // Keep HTML-aware whitespace for existing Chinese and English prose.
+  compressHTML: true,
+  // Preserve Starlight's remark/rehype semantics during the Astro 7 migration.
+  markdown: { processor: unified() },
+  // Preserve the previously supported browsers under Vite 8 CSS minification.
+  vite: { build: { cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'] } },
   adapter: vercel(),
   // 主题页在构建时把主题仓库的预览图压缩为 webp 并托管在本站
   image: { domains: ['cdn.jsdelivr.net'] },

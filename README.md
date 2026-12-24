@@ -30,38 +30,27 @@
 
 ## 项目结构
 
-```
-gridea.pro/
-├── css/
-│   ├── base.css              # 公共 CSS 变量与重置样式
-│   ├── index.css              # 首页样式
-│   ├── download.css           # 下载页样式
-│   ├── themes.css             # 主题画廊样式
-│   ├── changelog.css          # 更新日志样式
-│   └── docs.css               # 文档页样式
-├── js/
-│   ├── reveal.js              # 滚动动画
-│   ├── os-detect.js           # 下载页系统检测
-│   ├── filter-tabs.js         # 主题筛选交互
-│   ├── changelog.js           # 更新日志折叠与筛选
-│   └── docs-nav.js            # 文档侧边栏与目录导航
-├── index.html                 # 首页
-├── download.html              # 下载
-├── themes.html                # 主题画廊
-├── changelog.html             # 更新日志
-├── docs.html                  # 使用文档
-└── appicon.png                # 应用图标
-```
+- `astro.config.mjs`：Astro、Starlight、Vercel 适配器与文档导航。
+- `src/pages/`、`src/components/`、`src/layouts/`：官网营销页面与共享组件。
+- `src/content/docs/`：Starlight Markdown / MDX 文档。
+- `src/data/`：产品实体、发行版与主题快照。
+- `scripts/`：快照同步与站点质量验证。
+- `public/`：公开静态资源。
 
 ## 本地开发
 
-纯静态网站，无需构建工具，克隆后直接在浏览器中打开即可：
+使用 Node.js 24 和 npm；产物验证另需 Python 3.11+。从锁定的依赖安装，不必安装全局 Astro：
 
 ```bash
 git clone https://github.com/Gridea-Pro/gridea.pro.git
 cd gridea.pro
-open index.html
+npm ci
+npm run dev
+npm run build
+npm run check:site
 ```
+
+开发预览通常为 http://localhost:4321 。请参阅 [ENGINEERING.md](ENGINEERING.md) 的工程标准及 [AGENTS.md](AGENTS.md) 的协作约定。
 
 ## 参与贡献
 
