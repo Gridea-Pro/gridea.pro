@@ -1,0 +1,34 @@
+name: Validate website
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-website-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build website
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - name: Verify the public pages and search index
+        run: |
+          cd .vercel/output/static
+          for page in index.html docs/index.html themes/index.html download/index.html changelog/index.html sitemap-index.xml pagefind/pagefind.js; do
+            test -s "$page" || { echo "Missing $page"; exit 1; }
+          done
