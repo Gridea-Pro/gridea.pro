@@ -105,7 +105,7 @@ export default defineConfig({
           items: [
             { label: '模板变量', translations: { en: 'Template Variables' }, slug: 'docs/reference/template-variables' },
             { label: '自定义函数', translations: { en: 'Custom Functions' }, slug: 'docs/reference/custom-functions' },
-            { label: 'CLI', slug: 'docs/reference/cli' },
+            { label: 'CLI 与 MCP 自动化', slug: 'docs/reference/cli' },
           ],
         },
         {

@@ -1,6 +1,6 @@
 ---
 title: API 参考概述
-description: Gridea Pro 的技术参考文档索引，包含模板变量、自定义函数和 CLI 命令的完整 API。
+description: Gridea Pro 的技术参考文档索引，包含模板变量、自定义函数和 MCP 自动化入口。
 ---
 
 本章汇集 Gridea Pro 的所有技术参考文档，供主题开发者和高级用户查阅。
@@ -11,7 +11,7 @@ description: Gridea Pro 的技术参考文档索引，包含模板变量、自�
 |------|------|----------|
 | [完整模板变量表](/docs/reference/template-variables/) | 所有模板变量的类型、说明和三引擎语法对照 | 编写主题模板时查阅 |
 | [自定义模板函数](/docs/reference/custom-functions/) | Gridea Pro 提供的额外模板函数和过滤器 | 需要数据处理和格式化时 |
-| [CLI 命令参考](/docs/reference/cli/) | 命令行工具的完整用法 | 自动化构建和部署时 |
+| [CLI 与 MCP 自动化](/docs/reference/cli/) | MCP 配置及命令行支持范围 | AI 助手管理博客时 |
 
 ## 快速导航
 
@@ -27,9 +27,9 @@ description: Gridea Pro 的技术参考文档索引，包含模板变量、自�
 
 ### 自动化用户
 
-如果你需要将 Gridea Pro 集成到 CI/CD 流水线或自动化脚本中：
+如果你希望通过 AI 助手或其他 MCP 客户端管理 Gridea Pro：
 
-1. [CLI 命令参考](/docs/reference/cli/) -- 命令行构建和部署
+1. [CLI 与 MCP 自动化](/docs/reference/cli/) -- MCP 配置与发布权限边界
 2. [部署方式概述](/docs/deployment/) -- 各平台的部署配置
 
 :::tip
