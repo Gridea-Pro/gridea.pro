@@ -91,8 +91,8 @@ export function downloadItems(r: Release): DownloadItem[] {
     { key: 'win-x64-portable', os: 'windows', label: 'x64 便携版', note: '.exe', asset: find(/_windows_amd64_portable\.exe$/) },
     { key: 'win-arm64-setup', os: 'windows', label: 'ARM64 安装版', note: '.exe', asset: find(/_windows_arm64_setup\.exe$/) },
     { key: 'win-arm64-portable', os: 'windows', label: 'ARM64 便携版', note: '.exe', asset: find(/_windows_arm64_portable\.exe$/) },
-    { key: 'linux-deb', os: 'linux', label: 'Debian / Ubuntu', note: '.deb', asset: find(/_linux_amd64\.deb$/) },
-    { key: 'linux-rpm', os: 'linux', label: 'Fedora / RHEL', note: '.rpm', asset: find(/_linux_amd64\.rpm$/) },
+    { key: 'linux-deb', os: 'linux', label: 'Ubuntu 24.04+', note: '.deb', asset: find(/_linux_amd64\.deb$/) },
+    { key: 'linux-rpm', os: 'linux', label: 'Fedora 39+', note: '.rpm', asset: find(/_linux_amd64\.rpm$/) },
     { key: 'linux-appimage', os: 'linux', label: '通用', note: '.AppImage', asset: find(/_linux_amd64\.AppImage$/) },
   ];
 }
