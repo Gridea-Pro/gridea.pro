@@ -30,3 +30,7 @@ pnpm-debug.log*
 # Vercel
 .vercel/
 gridea.pro/
+
+# Python test cache
+__pycache__/
+*.pyc
