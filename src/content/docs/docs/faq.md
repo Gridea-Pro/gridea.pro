@@ -30,37 +30,17 @@ Hugo 与 Hexo 是面向开发者的命令行工具，需要使用终端、编辑
 
 ### Linux 上启动后白屏或崩溃
 
-这通常是缺少 WebKit2GTK 依赖导致的。
+先确认安装的是实际系统和架构匹配的官方包。v1.4.0 Linux 发行资产仅 x86_64，DEB 面向 Ubuntu 24.04+，RPM 面向 Fedora 39+，应用需要 WebKit2GTK 4.1。旧的 WebKit2GTK 4.0 不满足该版本依赖。
 
-**Ubuntu 24.04：**
-
-```bash
-sudo apt install libwebkit2gtk-4.1-0t64
-```
-
-:::danger
-Ubuntu 24.04 中包名为 `libwebkit2gtk-4.1-0t64`，与旧版的 `libwebkit2gtk-4.0-37` 不同。安装错误的包不会报错但无法解决问题。详见[安装指南](/docs/getting-started/installation/)。
-:::
-
-**Ubuntu 22.04：**
-
-```bash
-sudo apt install libwebkit2gtk-4.0-37
-```
+按[安装指南](/docs/getting-started/installation/#linux)检查包管理器依赖或 AppImage 的系统环境。如果仍无法启动，请记录系统版本、安装包名称及终端错误，不要强制忽略依赖。
 
 ### macOS 提示"已损坏，无法打开"
 
-在终端中执行：
-
-```bash
-xattr -cr /Applications/Gridea\ Pro.app
-```
-
-然后重新打开应用。
+先确认安装包来自[官网](/download/)或官方 GitHub Releases，并按[安装指南](/docs/getting-started/installation/#校验下载文件)核对 SHA-256。校验失败时应重新下载，不要解除系统防护；确认文件完整却仍有问题时，请记录具体错误并反馈。针对未签名应用的单次系统提示，请参阅同一[安装指南](/docs/getting-started/installation/#macos)。
 
 ### Windows SmartScreen 拦截
 
-点击"更多信息"，然后选择"仍要运行"。这是因为应用尚未进行 Windows 代码签名。
+本版本 Windows 安装包暂未签名。先确认来源、架构和 SHA-256，阅读 Windows 的警告，不关闭全局系统保护。若缺少 WebView2 或无法启动，请参阅[Windows 安装步骤](/docs/getting-started/installation/#windows)。
 
 ## 使用相关
 
