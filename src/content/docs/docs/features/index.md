@@ -11,7 +11,7 @@ Gridea Pro 不仅仅是一个静态博客编辑器，它还集成了丰富的内
 |------|------|
 | [闪念笔记](/docs/features/memos) | 快速捕捉灵感，支持标签、图片和贡献热力图 |
 | [标签与分类](/docs/features/tags-categories) | 可添加多个标签、选择一个分类或不分类，支持标签颜色和分类封面 |
-| [评论系统](/docs/features/comments) | 集成 7 大评论平台，一键开启读者互动 |
+| [评论系统](/docs/features/comments) | 七种平台配置入口，主题兼容性及应用内管理范围因平台而异 |
 | [友情链接](/docs/features/links) | 管理友链列表，支持头像和描述 |
 | [AI 助手](/docs/features/ai-assistant) | 客户端续写、润色、摘要及 Slug 生成；外部 MCP 可使用写作与翻译工作流 |
 | [SEO 设置](/docs/features/seo) | Sitemap、RSS、Open Graph、统计分析一站式配置 |
