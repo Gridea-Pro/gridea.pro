@@ -16,7 +16,7 @@ OAuth 模式不需要你去 GitHub 后台生成 Token、不需要记忆 scope、
 
 ### 授权步骤
 
-1. 打开 Gridea Pro，进入 **设置 > 配置**。
+1. 打开 Gridea Pro，点击左侧边栏的 **配置**。
 2. 在 **GitHub Pages** 卡片上点击 **OAuth 授权**。
 3. Gridea Pro 会在本地 `127.0.0.1` 上启动一个一次性回调服务（随机端口），并用系统默认浏览器打开如下授权页面：
 
@@ -117,7 +117,7 @@ Token 只在生成时显示一次。务必立即复制并保存到安全的位�
 
 ### 第三步：在 Gridea Pro 中填写
 
-在 **设置 > 配置 > GitHub Pages** 卡片上点击 **手动配置**，填写：
+在左侧边栏 **配置** 页的 **GitHub Pages** 卡片上点击 **手动配置**，填写：
 
 | 配置项 | 值 |
 |--------|-----|
@@ -131,7 +131,7 @@ Token 只在生成时显示一次。务必立即复制并保存到安全的位�
 
 ## 第四步：同步部署
 
-在 **设置 > 配置** 确认 GitHub Pages 已启用、仓库及分支正确，然后点击侧边栏底部的 **同步**。首次成功推送后，在该仓库的 **Settings > Pages** 中确认发布来源；如使用分支发布，选择实际推送的分支和 `/(root)`，保存。等待 Pages 发布完成后访问平台给出的地址。具体操作见 [GitHub Pages 官方发布来源文档](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。
+在左侧边栏 **配置** 页确认 GitHub Pages 已启用、仓库及分支正确，然后点击侧边栏底部的 **同步**。首次成功推送后，在该仓库的 **Settings > Pages** 中确认发布来源；如使用分支发布，选择实际推送的分支和 `/(root)`，保存。等待 Pages 发布完成后访问平台给出的地址。具体操作见 [GitHub Pages 官方发布来源文档](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。
 
 :::note
 推送成功不代表 Pages 已完成发布；如果访问返回 404，先核对 GitHub Pages 的部署状态及实际地址。

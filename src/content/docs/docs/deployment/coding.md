@@ -27,7 +27,7 @@ Gridea Pro v1.4.0 设置页提供 Coding Pages 入口，采用手动配置与 Gi
 
 ### 3. 在 Gridea Pro 中配置
 
-1. 打开 Gridea Pro，进入 **设置 > 配置**。
+1. 打开 Gridea Pro，点击左侧边栏的 **配置**。
 2. 启用 **Coding Pages**，选择手动配置。
 3. 填写配置信息：
    - **仓库地址** — Coding 仓库地址（格式如 `https://e.coding.net/team/project/repo.git`）
