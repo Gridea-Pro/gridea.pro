@@ -19,7 +19,7 @@ Gridea Pro 是 Gridea 的从零重写版本，独立开发，并非 Gridea 原�
 
 ### Gridea Pro 收费吗？
 
-Gridea Pro 完全免费，源代码以 GPL-3.0 协议公开在 [GitHub](https://github.com/Gridea-Pro/gridea-pro)。客户端内置的免费 AI 模型每日可用 20 次，接入自有模型服务则不受此限制。
+Gridea Pro 完全免费，源代码以 GPL-3.0 协议公开在 [GitHub](https://github.com/Gridea-Pro/gridea-pro)。v1.4.0 客户端内置 AI 每日最多 20 次、每分钟最多 5 次；自定义模型不受这项客户端限额约束，但服务商的费用与用量限制仍适用。详见 [AI 助手](/docs/features/ai-assistant/)。
 
 ### Gridea Pro 与 Hugo、Hexo 有什么区别？
 
