@@ -1,216 +1,174 @@
 ---
 title: 从 Gridea 迁移
-description: 从 Gridea 迁移到 Gridea Pro 的完整指南，涵盖自动迁移机制、数据结构差异和常见问题。
+description: 以 Gridea Pro v1.4.0 为例，说明如何保留原站点备份、添加旧站点副本、检查本地数据迁移及重新配置部署。
 ---
 
-如果你是 Gridea 的老用户，正在考虑是否要升级到 Gridea Pro，这篇指南是为你写的。
+如果你正在从 Gridea 迁移到 Gridea Pro，先复制旧站点的完整源文件目录，再用 Gridea Pro 打开副本。新版兼容部分旧格式，并在启动时检查和修复历史数据，但不同旧版、主题和外部服务的兼容情况可能不同。本文以 **v1.4.0** 为准。
 
-博客数据是多年心血的积累，迁移这件事如果出了差错，损失难以弥补。因此，在设计 Gridea Pro 时，**数据兼容与自动迁移**是优先级最高的功能之一。
-
-**结论先说：你的数据是安全的。** Gridea Pro 内置了完整的自动迁移机制，无需手动转换任何文件，打开即用。
+:::caution
+不要直接在唯一的旧站点目录上做首次迁移。保留一份不参与迁移的完整备份，后续如需回到旧版使用该备份，而非已经被新版重写的数据文件。
+:::
 
 ## 数据结构差异
 
-在了解迁移机制之前，先说明两个版本之间的数据结构变化。
-
 ### 1. 实体 ID 规范化
 
-旧版 Gridea 的分类、标签、菜单等数据，早期版本没有 ID 字段，或使用了 UUID 等较长的格式。Gridea Pro 统一采用 **6 位 NanoID**（如 `kGUBpB`），更简洁，读写性能更好。
+v1.4.0 启动迁移会检查分类、标签、菜单、友链、闪念和文章的 ID。缺失或不符合 6 位字母数字格式的 ID 会被重新生成；部分旧 JSON 配置中的 `_id` 键会迁移为 `id`。
 
 ### 2. 文章关联方式变更
 
-这是最核心的变化。
-
-旧版 Gridea 文章的 YAML frontmatter 里，标签和分类是直接存**名称**的：
+旧文章可能按分类或标签名称记录关联，以下是旧格式示例：
 
 ```yaml
 ---
 title: 我的第一篇文章
-date: 2021-06-01 12:00:00
+date: "2021-06-01 12:00:00"
 tags:
   - 技术
-  - 生活
 categories:
   - 随笔
+published: true
 ---
 ```
 
-Gridea Pro 改为存 **ID**：
+新版文章在 Markdown frontmatter 中使用 `tag_ids` 和 `category_ids` 保存关联 ID，同时保留标签和分类字段。下面是新格式示例，ID 仅作示例：
 
 ```yaml
 ---
+id: kGUBpB
 title: 我的第一篇文章
-createdAt: 2021-06-01 12:00:00
-updatedAt: 2021-06-01 12:00:00
-tagIDs:
-  - kGUBpB
+createdAt: "2021-06-01 12:00:00"
+updated: "2021-06-01 12:00:00"
+tags:
+  - 技术
+tag_ids:
   - abc123
-categoryIDs:
+categories:
+  - 随笔
+category_ids:
   - jjTYMA
+published: true
 ---
 ```
 
-这样设计的好处是：重命名标签或分类时，不需要扫描修改所有文章文件，只改一处即可。
+迁移时分类会按 Slug、名称或已有合法 ID 尝试建立关联；标签会按名称或已有合法 ID 查找。无法建立匹配的旧关联需在迁移后检查，不应假定缺失的分类或标签会自动创建。
 
 ### 3. 时间字段重命名
 
-旧版使用 `date` 字段，Gridea Pro 拆分为 `createdAt`（创建时间）和 `updatedAt`（更新时间），支持独立追踪文章的修改历史。
+文章读取优先使用 `createdAt`，缺失时读取旧 `date`；最后修改时间的 Markdown 字段为 `updated`，若该字段缺失或无效则读取创建时间。来源日期不符合程序接受的本地时间格式时，可能无法保留原日期，须核对迁移后的时间。
 
 ## 自动迁移机制
 
-Gridea Pro **每次启动时**自动运行数据迁移，分为两个阶段。
+在 v1.4.0 中，桌面程序启动时会初始化当前站点并运行历史数据迁移；普通切站会初始化目录和重新读取站点，但并不直接调用启动时的 DataMigrator。因此切换到旧站点副本后建议重新启动应用，让它对当前站点执行启动迁移。
 
 ### 第一阶段：基础数据 ID 补全
 
-扫描以下数据，为没有 ID 或 ID 格式不符规范的条目自动生成新的 6 位 NanoID：
-
-| 数据类型 | 文件位置 |
-|---------|---------|
-| 分类 | `config/categories.json` |
-| 标签 | `config/tags.json` |
-| 菜单 | `config/menus.json` |
-| 友链 | `config/links.json` |
-| 闪念 | `config/memos.json` |
-
-**只有数据真正发生变化时才会写入文件**，没有冗余操作。
+涉及 `config/tags.json`、`categories.json`、`menus.json`、`links.json` 和 `memos.json`。迁移会先处理旧 `_id` 键，再补全或修复 ID。基础数据持久化失败可能中止后续迁移，应检查具体错误，不将部分成功误作全部迁移成功。
 
 ### 第二阶段：文章关联关系转换
 
-这是迁移的核心步骤。程序会：
+程序扫描 `posts/` 内的 Markdown 文件，检查文章 ID、分类及标签关联。需要修改时，通过文章仓库重新写入 frontmatter 和正文；旧数据的正文内容需要迁移后验证。不要承诺文件字节、空白或旧版所有自定义元数据都完全不变。
 
-1. 扫描所有 `.md` 文章文件
-2. 读取每篇文章 frontmatter 里的 `tags`（名称）和 `categories`（名称/Slug）
-3. 通过第一阶段建立的映射表，找到对应的新 ID
-4. 将 `tagIDs` 和 `categoryIDs` 写回 frontmatter
-5. 同时保留旧的 `tags` 字段作为降级备份
-
-整个过程完全自动，用户无感知。
+v1.4.0 初始化时还支持旧 `config/config.json` 主题设置：在没有新版 `theme_setting.json` 时尝试读取旧格式并生成新版主题设置文件，旧配置文件保留。具体主题渲染与自定义项仍应以实际预览为准。
 
 ## 迁移前准备
 
 ### 1. 备份数据目录
 
-:::danger
-**必须备份！** 迁移后无法退回旧版 Gridea，因为清洗后的数据结构不兼容旧版。
-:::
-
-你的 Gridea 数据默认存放在：
-
-- **macOS**：`~/Documents/gridea/`
-- **Windows**：`C:\Users\你的用户名\Documents\gridea\`
-
-将整个文件夹复制一份到其他位置即可：
-
-```bash
-# macOS / Linux
-cp -r ~/Documents/gridea ~/Documents/gridea-backup-$(date +%Y%m%d)
-```
+关闭原版 Gridea，找到它当前使用的实际站点源文件夹，复制整个目录至独立备份位置，再从备份制作一份供 Gridea Pro 使用的迁移副本。不要只备份 `output/`，它是生成的静态发布产物，不能替代可编辑源文件。
 
 ### 2. 确认数据目录结构
 
-Gridea Pro 沿用了与 Gridea 完全相同的数据目录结构：
+v1.4.0 的站点目录包含以下典型内容（具体主题和站点可能有额外文件）：
 
-```
-gridea/
+```text
+site/
 ├── config/
-│   ├── categories.json   # 分类
-│   ├── tags.json         # 标签
-│   ├── menus.json        # 菜单
-│   ├── links.json        # 友链
-│   ├── setting.json      # 站点设置
-│   └── themeConfig.json  # 主题配置
-├── post/                 # 文章 Markdown 文件
-└── post-images/          # 文章图片
+│   ├── categories.json
+│   ├── tags.json
+│   ├── menus.json
+│   ├── links.json
+│   ├── memos.json
+│   ├── setting.json
+│   └── theme_setting.json
+├── posts/               # Markdown 源文章
+├── post-images/         # 文章图片
+├── images/              # 站点图片
+├── themes/              # 主题源文件
+├── static/              # 原样发布的静态文件
+└── output/              # 渲染后生成的静态站点
 ```
 
-只要目录结构一致，Gridea Pro 即可直接读取。
+旧版主题配置可能使用 `config/config.json`。新版读取的文章目录是 `posts/`；检查你的旧站点副本是否包含文章、主题和图片源文件，而非只有生成后的 HTML。不同历史版本或自行调整的目录不能一概而论。
 
 ## 迁移步骤
 
 ### 第一步：备份源数据目录
 
-将整个文件夹复制一份到其他位置。
+制作一份独立的迁移副本，保留原备份不动。
 
 ### 第二步：下载并安装 Gridea Pro
 
-前往 [下载页面](https://gridea.pro/download) 或 [GitHub Releases](https://github.com/Gridea-Pro/gridea-pro/releases) 下载对应平台的安装包。安装方法详见 [安装指南](/docs/getting-started/installation)。
+从[下载页](/download/)或[官方 GitHub Releases](https://github.com/Gridea-Pro/gridea-pro/releases)获取适合系统的正式安装包。详见[安装指南](/docs/getting-started/installation/)。
 
 ### 第三步：首次打开，自动迁移
 
-程序启动时会在后台自动执行迁移，通常在几秒内完成。完成后即可进入主界面。
+首次使用且没有已登记站点时，v1.4.0 默认站点路径是用户主目录下的 `Documents/Gridea Pro`，并不意味着它会自动找到原版 Gridea 的站点。按以下步骤选择迁移副本：
 
-如果你是开发者，可以在日志中看到类似输出：
-
-```
-[DataMigrator] --------- 开始全量检查与迁移历史基础关联数据 ID ---------
-[DataMigrator] ✅ 检查完成，未发现需要修正的历史数据，所有数据均处于最新健康状态。
-[DataMigrator] --------- 数据清洗迁移协程运行完毕 ---------
-```
-
-若有数据被迁移，日志会列出具体修改的条目和数量。
+1. 打开应用，点击侧边栏底部的齿轮「设置」，打开偏好设置。
+2. 在「站点」页点击「添加站点」，填写名称、选择迁移副本的源文件夹并保存。
+3. 打开对应站点的开关，将它切换为当前站点。新增站点时默认不自动激活。
+4. 重新启动应用，对当前站点执行启动迁移。正常无修复时迁移可能不输出汇总；有需要修复的条目时可出现 DataMigrator 汇总，错误另有日志。初始化可能补充缺失的默认资源、主题或示例内容，请核对新增文件，不直接把全部文件数当作原站点数量。
 
 ### 第四步：验证数据完整性
 
-迁移完成后，建议做以下检查：
-
-- **检查文章列表** — 打开「文章」页面，确认所有文章均正常显示，标题、时间、标签、分类无缺失
-- **检查标签和分类** — 打开「标签」和「分类」管理页面，确认数量与迁移前一致
-- **预览一篇文章** — 随机打开一篇文章进入编辑器，确认正文内容完整，标签和分类关联正确
-- **本地预览站点** — 点击预览，确认站点整体渲染正常
+- 在「文章」页核对原有文章数量、标题、日期、正文和发布状态，分开识别新增的默认示例内容。
+- 在「分类」「标签」中核对原有关联，确认缺失或无法匹配的分类标签得到修复。
+- 在「主题」中确认当前主题及其基础、自定义配置，核对原有图片、静态资源和链接。
+- 点击侧边栏底部「预览」检查实际页面，再按下面的部署和评论配置说明操作，不要未验收就发布到旧站点。
 
 ## 需要重新配置的部分
 
-迁移机制覆盖了绝大多数数据，但以下内容需要手动重新配置：
-
 ### 部署平台设置
 
-Gridea Pro 重新设计了部署配置的存储方式，**不会自动读取旧版的平台配置**。你需要在「设置」中重新填写：
+v1.4.0 使用按平台组织的 `config/setting.json` 配置，凭据另有保存机制。不要假定旧版令牌、仓库、目标分支或域名自动完整迁移。进入侧边栏「配置」页，核对并在必要时重新连接和启用实际目标平台。
 
-- 从[现行部署方式](/docs/deployment/)中选择平台（GitHub、Vercel、Netlify、Cloudflare、EdgeOne、ESA、Coding 或 SFTP/FTP）。若旧站使用 Gitee Pages，请先阅读[退役与托管迁移说明](/docs/deployment/gitee/)；v1.2.2 起该平台不再提供。
-- 仓库地址、Token、分支等信息
-
-旧版的 `setting.json` 中相关字段不会被覆盖，可以参照它手动填写。
-
-:::tip
-部署平台的详细配置方法见 [发布部署](/docs/getting-started/deployment) 章节。
-:::
+如果旧站使用 Gitee Pages，v1.2.2 起该入口已移除，参阅[退役与托管迁移说明](/docs/deployment/gitee/)。当前八个内置入口、Git 发布和平台差异见[发布部署](/docs/getting-started/deployment/)及[部署方式概述](/docs/deployment/)。
 
 ### 评论系统
 
-Gridea Pro 支持 7 种评论系统（Gitalk、Giscus、Disqus、Valine、Waline、Twikoo、Cusdis），配置入口在「评论」设置页。旧版 Gridea 的评论配置不会自动迁移。
-
-详见 [评论系统](/docs/features/comments) 了解各平台的配置方法。
+v1.4.0 评论配置页提供 Gitalk、Giscus、Disqus、Valine、Waline、Twikoo 与 Cusdis。检查原评论服务、实际地址、必要配置与主题支持；评论数据可能由外部服务托管，复制本地源文件不等于备份或者迁移外部全部评论。详见[评论系统](/docs/features/comments/)。
 
 ## 常见问题
 
 ### 迁移后能否退回 Gridea？
 
-**不可以。** 数据结构不一致，经过 Gridea Pro 清洗后旧版 Gridea 无法打开新版数据。如果你备份了源数据文件夹，想要回退，可以在旧版 Gridea 中将站点目录指向备份的文件夹。
+保留完整旧目录备份，在旧版应用中使用未经过新版迁移的备份。不要以新旧格式完全互通为前提，尤其是已经重写的文章元数据及配置。
 
 ### 迁移会修改文章正文内容吗？
 
-不会。迁移只修改 YAML frontmatter 部分（文章顶部两个 `---` 之间的元数据），正文内容完全不受影响。
+启动迁移针对 ID 和关联修复，但需要修改的文章会由新版文章仓库重新序列化。迁移前后应核对正文以及自定义 frontmatter、首尾空白等对你重要的内容；不能保证文件逐字节不变。
 
 ### 有几百篇文章，迁移会很慢吗？
 
-不会。迁移在本地运行，处理速度极快，几百篇文章通常在 1 秒内完成。
+耗时取决于数据量、文件系统、主题及需要执行的修复。没有统一的固定耗时；如果读取或写入异常，保留备份并查看实际错误。
 
 ### 数据目录不在默认位置怎么办？
 
-在 Gridea Pro 的系统设置中修改「站点源文件路径」，选择你原来的目录即可。建议直接选择备份目录，这样不影响旧版 Gridea 的正常运行。
+在偏好设置的「站点」页添加实际源文件夹路径，切换相应站点，再按迁移步骤核对。新版默认目录不限制自定义站点位置。
 
 ### 迁移后标签或分类显示有问题？
 
-可以在 Gridea Pro 的「分类」、「标签」页面手动修改。如果有其他问题，前往 [GitHub Issues](https://github.com/Gridea-Pro/gridea-pro/issues) 反馈。
+先核对原站点备份及新版分类、标签对应的名称、Slug 和 ID。使用客户端管理页面进行确认或修改；若仍有问题，请提供脱敏的最小复现样本、版本及实际错误，在 [GitHub Issues](https://github.com/Gridea-Pro/gridea-pro/issues) 反馈。
 
 ## 迁移总结
 
 | 事项 | 说明 |
 |------|------|
-| 迁移方式 | 全自动，启动时执行 |
-| 需要用户操作 | 仅需备份数据目录 |
-| 文章内容是否改变 | 不改变 |
-| 能否退回旧版 | 不可以（需提前备份） |
-| 需手动重配的内容 | 部署平台、评论系统 |
+| 迁移方式 | 桌面程序启动检查并修复当前站点的部分历史格式 |
+| 需要用户操作 | 备份、选择并激活迁移副本、重新启动、实际验收 |
+| 文章内容 | 可能重新写入 Markdown；核对正文及元数据 |
+| 回退 | 使用未修改的原站点完整备份 |
+| 部署与评论 | 检查实际目标、授权、域名和第三方数据；必要时重配 |
 
-如果你在迁移过程中遇到任何问题，欢迎到 [GitHub](https://github.com/Gridea-Pro/gridea-pro/issues) 提交 Issue。
+**版本依据：** [启动和站点切换](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/backend/internal/app/app.go)、[站点默认路径](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/backend/pkg/boot/boot.go)、[历史数据迁移](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/backend/internal/service/data_migrator.go)、[文章源文件读写](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/backend/internal/repository/post_repo.go)、[站点管理界面](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/frontend/src/views/preferences/index.vue)、[主题设置旧格式兼容](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/backend/internal/domain/theme_setting_file.go)。
