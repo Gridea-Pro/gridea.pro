@@ -22,33 +22,34 @@ description: 配置 Gridea Pro 的站点信息、远程仓库连接和主题选�
 
 ## 远程仓库配置
 
-Gridea Pro 通过 Git / 平台 API 将生成的静态文件推送到远程托管服务。在 **设置 > 网络** 中，每个平台都是一张独立的卡片，你可以在同一个应用里同时配置多个平台。
+Gridea Pro 通过 Git、平台 API 或 SFTP/FTP 将生成的静态文件发布到目标托管服务。在 **设置 > 网络** 中，每个平台都是一张独立的卡片，你可以在同一个应用里同时配置多个平台。
 
 ### OAuth 一键授权（推荐）
 
-GitHub、Gitee、Netlify、Vercel **四个平台都支持 OAuth 一键授权**——不需要去平台后台创建 Token、不需要记忆 scope，点击卡片上的 **OAuth 授权** 即可完成登录、令牌获取、仓库创建和配置回填。
+在 v1.4.0 中，GitHub、Netlify、Vercel、Cloudflare 和 EdgeOne Pages 支持授权登录。各平台自动创建仓库或项目、回填字段的行为不同；请按对应部署指南补齐所需信息。Gitee Pages 已退役，旧站参见[迁移指南](/docs/deployment/gitee/)。
 
-授权流程大致是：
+下面以使用本地回调的授权流程为例：
 
 1. Gridea Pro 在本地 `127.0.0.1` 启动一次性回调服务。
 2. 用系统默认浏览器打开平台的授权页面。
 3. 你登录并点 **同意授权**，平台把浏览器跳回本地回调。
 4. Gridea Pro 用回调参数换取 `access_token`，并将其写入系统 Keychain（macOS）、凭据管理器（Windows）或 Secret Service（Linux）。
-5. 用户名、邮箱、头像、仓库名、域名等会自动回填到卡片上。
+5. 支持相应回填的字段会自动填入卡片；其他字段须按照平台指南手动配置。
 
 每个平台的具体差异（固定端口 vs 随机端口、是否自动建仓、哪些字段需要手填、如何取消授权等）请参见 [OAuth 授权总览](/docs/deployment/oauth/) 以及对应平台的部署文档：
 
 - [GitHub Pages OAuth 授权](/docs/deployment/github-pages/#使用-oauth-授权推荐)
-- [Gitee Pages OAuth 授权](/docs/deployment/gitee/#使用-oauth-授权推荐)
 - [Netlify OAuth 授权](/docs/deployment/netlify/#使用-oauth-授权)
 - [Vercel OAuth 授权](/docs/deployment/vercel/#使用-oauth-授权)
+- [Cloudflare 授权登录](/docs/deployment/cloudflare/#使用授权登录推荐)
+- [EdgeOne Pages 登录授权](/docs/deployment/edgeone/#使用登录授权推荐)
 
 ### 手动配置 Token
 
 如果所在网络无法完成 OAuth 流程（例如回调端口被占用、无法打开平台登录页）或者需要推送到**私有仓库**，可以在卡片上点击 **手动配置**，填写：
 
 1. **仓库地址** — 格式如 `https://github.com/<用户名>/<仓库>`
-2. **分支** — 通常为 `main`（GitHub）或 `master`（Gitee）
+2. **分支** — 填写实际目标仓库的发布分支，例如 `main`
 3. **用户名 / 邮箱** — 作为 Git 提交的 author
 4. **Token** — 从平台后台生成的个人访问令牌
 

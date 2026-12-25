@@ -7,20 +7,27 @@ Gridea Pro 生成的是纯静态 HTML 文件，可以部署到任何支持静态
 
 ## 部署方式对比
 
-| 平台 | 费用 | OAuth 一键授权 | 自定义域名 | HTTPS | 全球 CDN | 配置复杂度 |
-|------|------|---------------|-----------|-------|----------|-----------|
-| [GitHub Pages](/docs/deployment/github-pages/) | 免费 | 支持 | 支持 | 自动 | 有限 | 低 |
-| [Vercel](/docs/deployment/vercel/) | 免费套餐 | 支持 | 支持 | 自动 | 全球 | 低 |
-| [Netlify](/docs/deployment/netlify/) | 免费套餐 | 支持 | 支持 | 自动 | 全球 | 低 |
-| [Cloudflare](/docs/deployment/cloudflare/) | 免费套餐 | 支持 | 支持 | 自动 | 全球 | 低 |
-| [腾讯云 EdgeOne Pages](/docs/deployment/edgeone/) | 免费套餐 | 支持 | 需在控制台绑定 | 自动 | 国内与亚太 | 低 |
-| [阿里云 ESA Pages](/docs/deployment/esa/) | 免费套餐 | 不支持（AccessKey） | 支持（必须） | 自动 | 国内与全球 | 中 |
-| [Gitee Pages](/docs/deployment/gitee/) | 免费 | 支持 | 支持 | 手动 | 国内 | 低 |
-| [Coding Pages](/docs/deployment/coding/) | 免费 | 不支持 | 支持 | 自动 | 国内 | 中 |
-| [自定义服务器](/docs/deployment/custom-server/) | 取决于服务器 | 不适用 | 完全掌控 | 需配置 | 需配置 | 中-高 |
+以下为 **v1.4.0** 设置页的八个内置部署入口；平台实际套餐、域名条件与开通情况以各平台为准。
+
+| 平台 | 连接方式 | 发布机制 |
+|------|----------|----------|
+| [GitHub Pages](/docs/deployment/github-pages/) | 授权登录或手动 Token | Git 仓库 |
+| [Vercel](/docs/deployment/vercel/) | 授权登录或手动 Token | 平台 API |
+| [Netlify](/docs/deployment/netlify/) | 授权登录或手动 Token | 平台 API |
+| [Cloudflare](/docs/deployment/cloudflare/) | 授权登录或手动令牌 | 静态资源直接上传 |
+| [腾讯云 EdgeOne Pages](/docs/deployment/edgeone/) | 授权登录或手动令牌 | 静态资源直接上传 |
+| [阿里云 ESA Pages](/docs/deployment/esa/) | AccessKey | 静态资源直接上传 |
+| [Coding Pages](/docs/deployment/coding/) | 手动配置 | Git 仓库 |
+| [SFTP / FTP](/docs/deployment/sftp/) | 服务器连接配置 | 文件传输 |
+
+也可[手动部署到自定义服务器](/docs/deployment/custom-server/)或导出静态站点 ZIP 后自行托管。
+
+:::caution[旧 Gitee Pages 用户]
+Gitee Pages 从 v1.2.2 起不再属于内置部署平台。请阅读[退役与迁移指南](/docs/deployment/gitee/)，不要继续配置旧 Pages 授权或令牌。
+:::
 
 :::tip
-GitHub / Gitee / Netlify / Vercel / Cloudflare / EdgeOne 六个平台都支持 **OAuth 一键授权**，免去了手动创建 Token、复制粘贴的环节。推荐首次配置时直接走 OAuth，详见 [OAuth 授权总览](/docs/deployment/oauth/)。
+GitHub / Netlify / Vercel / Cloudflare / EdgeOne 五个平台支持 **授权登录**（具体流程因平台而异），免去了手动创建 Token、复制粘贴的环节。推荐首次配置时直接走 OAuth，详见 [OAuth 授权总览](/docs/deployment/oauth/)。
 :::
 
 :::tip
@@ -33,22 +40,22 @@ GitHub / Gitee / Netlify / Vercel / Cloudflare / EdgeOne 六个平台都支持 *
 
 无论选择哪个平台，Gridea Pro 的部署流程都遵循相同的核心步骤：
 
-1. **配置远程仓库** -- 在 Gridea Pro 设置中填写仓库地址和认证信息
+1. **配置目标平台** -- 在设置中连接并启用目标平台，按平台填写仓库、项目或服务器信息
 2. **编写内容** -- 创建和编辑文章
-3. **点击同步** -- Gridea Pro 自动渲染 + 推送
-4. **平台构建** -- 托管平台检测到推送后自动部署（或直接提供静态文件服务）
+3. **点击同步** -- Gridea Pro 自动渲染并向启用的平台发布
+4. **核对发布结果** -- 检查部署日志、实际站点和地址，Git 平台按其 Pages 设置提供静态站点，直接上传平台无需 Git 仓库
 
 ## 部署前检查清单
 
 在首次部署前，确认以下配置：
 
 - [ ] 站点域名已正确设置（`config.domain`）
-- [ ] 远程仓库 Token 有效且权限充足
+- [ ] 所选平台的凭据有效，项目、仓库或服务器配置正确
 - [ ] 主题在预览中正常工作
 - [ ] 所有文章已保存（非草稿状态的文章才会发布）
 
 :::note
-Gridea Pro 在同步时会将整个静态站点推送到指定仓库的指定分支。请确保该分支专门用于博客部署，不要与源码仓库混用。
+使用 Git 仓库型部署时，请确保目标分支专门用于博客静态文件发布，不要与其他项目源码混用。直接上传及文件传输型平台不需要单独的 Git 仓库。
 :::
 
 ## 自定义域名通用步骤

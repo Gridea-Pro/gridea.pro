@@ -46,7 +46,7 @@ Netlify 提供持续部署、全球 CDN、自动 HTTPS 等特性，是静态站�
 | **域名** | ❌ **不自动填** |
 
 :::caution
-与 GitHub / Gitee 不同，OAuth 授权**不会**自动创建 Netlify Site，也**不会**回填 Site ID 或域名。你必须手动在 Netlify 创建 Site 并把 Site ID 粘贴到 Gridea Pro 配置里。这是因为 Netlify 允许单账号下有许多 Site，Gridea Pro 无法猜到你想往哪个 Site 推。
+与 GitHub 不同，OAuth 授权**不会**自动创建 Netlify Site，也**不会**回填 Site ID 或域名。你必须手动在 Netlify 创建 Site 并把 Site ID 粘贴到 Gridea Pro 配置里。这是因为 Netlify 允许单账号下有许多 Site，Gridea Pro 无法猜到你想往哪个 Site 推。
 :::
 
 在 Netlify 卡片的配置抽屉里填写：

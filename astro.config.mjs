@@ -97,7 +97,7 @@ export default defineConfig({
             { label: 'GitHub Pages', slug: 'docs/deployment/github-pages' },
             { label: 'Vercel', slug: 'docs/deployment/vercel' },
             { label: 'Netlify', slug: 'docs/deployment/netlify' },
-            { label: 'Gitee Pages', slug: 'docs/deployment/gitee' },
+            { label: 'Gitee Pages（已下线）', translations: { en: 'Gitee Pages (retired)' }, slug: 'docs/deployment/gitee' },
             { label: 'Coding Pages', slug: 'docs/deployment/coding' },
             { label: 'Cloudflare', slug: 'docs/deployment/cloudflare' },
             { label: '腾讯云 EdgeOne Pages', translations: { en: 'Tencent Cloud EdgeOne Pages' }, slug: 'docs/deployment/edgeone' },
