@@ -41,6 +41,8 @@ Gridea Pro 通过 Git、平台 API 或 SFTP/FTP 将生成的静态文件发布�
 - [GitHub Pages OAuth 授权](/docs/deployment/github-pages/#使用-oauth-授权推荐)
 - [Netlify OAuth 授权](/docs/deployment/netlify/#使用-oauth-授权)
 - [Vercel OAuth 授权](/docs/deployment/vercel/#使用-oauth-授权)
+- [Cloudflare 授权登录](/docs/deployment/cloudflare/#使用授权登录推荐)
+- [EdgeOne Pages 登录授权](/docs/deployment/edgeone/#使用登录授权推荐)
 
 ### 手动配置 Token
 

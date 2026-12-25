@@ -4,7 +4,7 @@ description: Gridea Pro v1.2.2 起移除 Gitee Pages；旧站点如何备份并�
 ---
 
 :::caution[此部署方式已退役]
-从 [Gridea Pro v1.2.2](https://github.com/Gridea-Pro/gridea-pro/releases/tag/v1.2.2)（2026 年 6 月 4 日）起，应用不再提供 Gitee Pages 部署选项。Gitee 的[官方帮助中心](https://gitee.com/help.com/)也将 Pages 与 Pages Pro 标为已下线。此页保留旧链接，供迁移用户参考，不再是配置教程。
+从 [Gridea Pro v1.2.2](https://github.com/Gridea-Pro/gridea-pro/releases/tag/v1.2.2)（2026 年 6 月 4 日）起，应用不再提供 Gitee Pages 部署选项。该版本的发布说明明确把 Gitee Pages 服务变化列为移除原因。此页保留旧链接，供迁移用户参考，不再是配置教程。
 :::
 
 <span id="前提条件"></span>
