@@ -57,10 +57,12 @@ Hugo 与 Hexo 是面向开发者的命令行工具，需要使用终端、编辑
 
 | 错误信息 | 原因 | 解决方案 |
 |----------|------|----------|
-| 401 Unauthorized | Token 过期或无效 | 重新生成 Token 并更新 |
-| 403 Forbidden | Token 权限不足 | 确保 Token 有 `repo` 权限 |
+| 401 Unauthorized | 平台未接受当前凭据 | 核对对应平台凭据状态，按平台说明重新授权或更新令牌 |
+| 403 Forbidden | 平台拒绝此次请求 | 按具体错误检查平台、目标资源访问权限及对应认证方式；并非所有平台都使用 GitHub 的 `repo` 权限 |
 | 远程仓库不存在 | 仓库地址写错 | 核对仓库完整 URL |
-| push rejected | 远程有未合并的变更 | 手动解决冲突或强制推送 |
+| push rejected（GitHub / Coding） | 远端拒绝此次 Git 推送；原因以完整远端错误为准 | 检查实际目标仓库、分支、凭据、平台分支规则；不要直接手动强推或关闭保护规则 |
+
+在 v1.4.0 中，GitHub / Coding 将本地生成的 `output/` 推送到配置的远程分支，使用强制推送，并非普通的非快进合并流程（[Git 发布源码](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/backend/internal/deploy/git_deployer.go)）。如果目标保存了手工提交或源文件，请先保留其备份，核对是否选错目标；建议另用专门发布生成产物的分支。GitHub Pages 的实际发布来源设置见 [GitHub 官方说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。
 
 ### 图片无法显示
 

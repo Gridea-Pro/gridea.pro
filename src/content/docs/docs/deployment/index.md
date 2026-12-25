@@ -31,9 +31,7 @@ GitHub / Netlify / Vercel / Cloudflare / EdgeOne 五个平台支持 **授权登�
 :::
 
 :::tip
-对于大多数个人博客，GitHub Pages 是最简单的起步方案。如果需要更快的全球访问速度，推荐 Cloudflare、Vercel 或 Netlify；读者主要在国内时，可以考虑 EdgeOne Pages 或阿里云 ESA。
-
-可以同时启用多个平台，Gridea Pro 部署时会并行上传到所有已启用的平台，内容与线上一致的平台自动跳过。
+在 v1.4.0 中，可同时启用多个平台，点击同步时向所有启用的平台发布。GitHub 与 Coding 的 Git 发布按顺序执行，其余平台可并行。支持线上版本核验的部署实现（如 ESA、EdgeOne）在确认线上发行版本与内容一致时可跳过本次平台发布流程。其他平台仍可能利用缓存或文件差异检查减少上传；不能据此保证每次都跳过未变化的内容。
 :::
 
 ## 通用部署流程
@@ -49,23 +47,23 @@ GitHub / Netlify / Vercel / Cloudflare / EdgeOne 五个平台支持 **授权登�
 
 在首次部署前，确认以下配置：
 
-- [ ] 站点域名已正确设置（`config.domain`）
+- [ ] 所选平台的站点域名已正确设置
 - [ ] 所选平台的凭据有效，项目、仓库或服务器配置正确
 - [ ] 主题在预览中正常工作
 - [ ] 所有文章已保存（非草稿状态的文章才会发布）
 
 :::note
-使用 Git 仓库型部署时，请确保目标分支专门用于博客静态文件发布，不要与其他项目源码混用。直接上传及文件传输型平台不需要单独的 Git 仓库。
+v1.4.0 的 GitHub 与 Coding 使用同一 Git 部署实现，将生成的 `output/` 提交推送到配置的远程分支（强制推送）。因此建议将目标分支专用于可再生成的静态产物，勿与需要保留历史的源文件或手工提交混用。[Git 推送失败时的排查](/docs/faq/#同步部署失败)。非 Git 部署入口不以远程 Git 仓库为前提。
 :::
 
 ## 自定义域名通用步骤
 
-大部分平台的自定义域名配置流程相似：
+域名配置因平台、根域名与子域名而异：
 
-1. 在域名 DNS 管理中添加 CNAME 记录，指向平台提供的域名
-2. 在 Gridea Pro 设置中将站点域名改为你的自定义域名
-3. 在托管平台的项目设置中添加自定义域名
-4. 等待 DNS 生效和 HTTPS 证书签发（通常几分钟到几小时）
+1. 在托管平台绑定域名，并查看该域名对应的 DNS 记录要求。
+2. 按实际记录类型与目标配置 DNS，不假定所有域名都使用 CNAME。
+3. 在 Gridea Pro 目标平台配置中填写站点域名；如平台有 CNAME 字段，按对应部署指南填写。
+4. 等待平台确认域名及 HTTPS 状态，再访问实际地址核验。
 
 ## 输出目录结构
 
@@ -85,3 +83,5 @@ output/
 ```
 
 详细的部署指南请选择你的目标平台继续阅读。
+
+**版本依据：** [v1.4.0 部署服务](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/backend/internal/service/deploy_service.go)、[Git 发布实现](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/backend/internal/deploy/git_deployer.go)、[线上版本核验实现](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/backend/internal/deploy/release.go)。
