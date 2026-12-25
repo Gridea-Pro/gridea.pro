@@ -1,153 +1,52 @@
 ---
-title: Gitee Pages 部署
-description: 将 Gridea Pro 博客部署到 Gitee Pages，适合国内用户快速访问。支持 OAuth 一键授权和手动私人令牌两种配置方式。
+title: Gitee Pages（已下线）
+description: Gridea Pro v1.2.2 起移除 Gitee Pages；旧站点如何备份并迁移到仍受支持的静态托管平台。
 ---
 
-Gitee Pages 是国内 Git 平台 Gitee 提供的静态页面托管服务，国内访问速度快，无需备案。Gridea Pro 为 Gitee 提供 **OAuth 一键授权**（推荐）和**手动私人令牌**两种配置方式。
-
-## 前提条件
-
-- 注册 [Gitee](https://gitee.com) 账号
-- 系统默认浏览器已登录该账号（OAuth 方式会用到）
-- 本机 TCP **53682** 端口空闲（OAuth 方式的固定回调端口，见下文）
-
-## 使用 OAuth 授权（推荐）
-
-### 授权步骤
-
-1. 打开 Gridea Pro，进入 **设置 > 网络**。
-2. 在 **Gitee Pages** 卡片上点击 **OAuth 授权**。
-3. Gridea Pro 在本地启动固定端口 **53682** 的回调服务，并用系统默认浏览器打开：
-
-   ```
-   https://gitee.com/oauth/authorize
-     ?client_id=<Gridea Pro 的 Gitee 应用 ID>
-     &redirect_uri=http://127.0.0.1:53682/oauth/callback
-     &response_type=code
-     &scope=projects%20user_info%20emails
-     &state=<随机 state>
-   ```
-
-4. 在 Gitee 页面登录（支持账号密码 / 微信 / QQ 扫码），点击 **同意授权**。
-5. Gitee 把浏览器跳回本地回调地址，Gridea Pro 依次：
-   - 用 `code` 调 `POST https://gitee.com/oauth/token` 换取 `access_token`
-   - 调 `GET /api/v5/user` 拉取用户名和头像
-   - 调 `GET /api/v5/emails` 拉取主邮箱（Gitee 的用户接口不返回邮箱，必须单独请求）
-6. 如果 `<username>` 仓库不存在，Gridea Pro 会用 `POST /api/v5/user/repos` 自动创建一个公开仓库：
-
-   ```json
-   {
-     "name": "<username>",
-     "description": "My blog powered by Gridea Pro",
-     "private": false,
-     "auto_init": true
-   }
-   ```
-
-7. 浏览器显示"授权成功"页面，应用内卡片变为绿色"已连接 · OAuth"。
-
-:::caution
-**Gitee 必须使用固定端口 53682**。与 GitHub 不同，Gitee OAuth 要求回调 URL 与应用注册时填写的地址完全一致，不允许任意端口。如果你的本机 53682 端口被占用（例如另一个开发服务器、代理工具），OAuth 会失败。请关闭占用该端口的进程后再试。
-
-在 macOS 可用 `lsof -nP -iTCP:53682 -sTCP:LISTEN` 查占用进程，Windows 可用 `netstat -ano | findstr :53682`。
+:::caution[此部署方式已退役]
+从 [Gridea Pro v1.2.2](https://github.com/Gridea-Pro/gridea-pro/releases/tag/v1.2.2)（2026 年 6 月 4 日）起，应用不再提供 Gitee Pages 部署选项。Gitee 的[官方帮助中心](https://gitee.com/help.com/)也将 Pages 与 Pages Pro 标为已下线。此页保留旧链接，供迁移用户参考，不再是配置教程。
 :::
 
-### OAuth 权限 (Scopes)
+<span id="前提条件"></span>
 
-| Scope | 用途 |
-|-------|------|
-| `projects` | 读写仓库、创建仓库、推送文件 |
-| `user_info` | 读取用户名和头像 |
-| `emails` | 读取主邮箱 |
+## 我原来的博客怎么办？
 
-### 授权成功后自动回填的字段
+Gitee 的 Git 代码仓库与 Pages 网站托管是不同的服务。Pages 退役不意味着你本地的 Gridea Pro 文章或站点配置被删除。已有 Gitee 配置不会因为 v1.2.2 升级而被改写；但应用已移除该发布入口，不能依靠它继续更新网站。若仓库仍可访问，可另行保留仓库内已有文件。
 
-| 字段 | 自动填充值 |
-|------|-----------|
-| 仓库名 | `<username>` 小写（不像 GitHub 要加 `.github.io` 后缀） |
-| 分支 | `master`（Gitee 默认分支，原本为空时） |
-| 用户名 | Gitee 用户名 |
-| 邮箱 | Gitee 主邮箱 |
-| 站点域名 | `https://<username>.gitee.io` |
-| 头像 URL | Gitee 头像 URL |
+## 选择新的托管平台
 
-:::note
-注意 Gitee 的默认分支是 `master`，与 GitHub 的 `main` 不同。如果你的仓库是手动建的并自定义了分支名，请在授权后手动调整。
-:::
+Gridea Pro v1.4.0 支持的现行部署入口见[部署方式概述](/docs/deployment/)。可根据读者区域、已有账号和平台要求选择：
 
-### 取消 Gitee 授权
+- [GitHub Pages](/docs/deployment/github-pages/)：通过 Git 仓库发布。适合已经熟悉 GitHub 的用户。
+- [Cloudflare](/docs/deployment/cloudflare/)、[Vercel](/docs/deployment/vercel/) 或 [Netlify](/docs/deployment/netlify/)：适合希望使用平台静态托管的用户。
+- [腾讯云 EdgeOne Pages](/docs/deployment/edgeone/) 或 [阿里云 ESA Pages](/docs/deployment/esa/)：可按实际访问区域及域名要求选择；涉及中国大陆区域时，先核对平台备案与域名要求。请以平台实时规则与账户实际开通情况为准。
+- [SFTP / FTP](/docs/deployment/sftp/)：适合有自己的服务器且能够维护静态文件服务的用户。
 
-1. 在 **Gitee Pages** 卡片点击 **断开连接** → 确认。
-2. Gridea Pro 会从系统 Keychain 删除 `gitee:token`，并清空应用内的 Gitee 用户名、邮箱、头像。
-3. **（强烈建议）同时在 Gitee 官网撤销授权**：
-   - 打开 <https://gitee.com/profile/applications>
-   - 切到 **第三方应用** 标签
-   - 找到 **Gridea Pro**，点击 **取消授权**
+<span id="部署"></span>
+<span id="开启-gitee-pages-服务"></span>
+<span id="自定义域名"></span>
+<span id="注意事项"></span>
 
-撤销后颁发的 `access_token` 会立即在 Gitee 服务端失效。
+## 从旧站迁移
 
-## 使用手动私人令牌
+1. **备份源数据**：先在应用中确认本地站点数据目录，复制文章、主题、图片和配置到安全位置。若仍能访问旧仓库，也保存其中已有的静态产物。不要把私人令牌或密钥写入公开仓库。
+2. **备份可读站点**：在当前版本设置页点击「导出」，重新渲染并保存站点 ZIP。它是静态文件备份，不替代可编辑的本地源数据，也不保证找回外部图片、评论或第三方服务的数据。
+3. **并行准备新站**：选择上面的一个现行平台，在应用内按对应指南配置并启用。先使用目标平台的临时访问地址（如果平台提供），发布并检查首页、文章、分页、图片、CSS、RSS 和旧文章路径；不要先删除旧仓库。
+4. **切换域名**：有自定义域名时，在新平台按其指南完成域名绑定、DNS 和 HTTPS，更新 Gridea Pro 的站点域名并重新生成发布；检查正式页面、canonical 和 RSS URL 确实指向新域名。如果使用的是平台原有 `gitee.io` 地址，不能假定能继续控制该地址或设置重定向，需另选新网址并更新外部链接。
+5. **确认与清理**：确认新网站及源数据能够恢复后再清理旧配置。不要为了迁移而删除文章、主题、旧仓库或其他平台的凭据。
 
-适合企业网络无法完成 OAuth，或者 53682 端口被占用且无法释放的场景。
+旧版 Gridea 数据格式迁移另见[迁移指南](/docs/getting-started/migration/)。更换托管平台与迁移应用数据是两件不同的事。
 
-### 1. 创建 Gitee 仓库
+<span id="使用-oauth-授权推荐"></span>
+<span id="授权步骤"></span>
+<span id="oauth-权限-scopes"></span>
+<span id="授权成功后自动回填的字段"></span>
+<span id="取消-gitee-授权"></span>
+<span id="使用手动私人令牌"></span>
+<span id="1-创建-gitee-仓库"></span>
+<span id="2-生成私人令牌"></span>
+<span id="3-在-gridea-pro-中填写"></span>
 
-1. 登录 Gitee，点击右上角 **+** > **新建仓库**
-2. 仓库名称建议设为你的用户名（例如 `username`），这样博客地址为 `username.gitee.io`
-3. 设置为 **公开** 仓库
-4. 初始化仓库（勾选 README）
+## 旧版授权与凭据处理
 
-### 2. 生成私人令牌
-
-1. 进入 Gitee **设置** > **私人令牌** > **生成新令牌**
-2. 填写令牌描述，如 `gridea-pro`
-3. 勾选 `projects` 权限
-4. 点击 **提交**，复制生成的令牌
-
-:::caution
-令牌只显示一次，请妥善保存。如果丢失需要重新生成。
-:::
-
-### 3. 在 Gridea Pro 中填写
-
-在 **设置 > 网络 > Gitee Pages** 卡片点击 **手动配置**，填写：
-
-- **仓库地址** — 格式如 `https://gitee.com/username/repo`
-- **分支** — 通常为 `master`
-- **用户名** — Gitee 用户名
-- **邮箱** — Gitee 注册邮箱
-- **Token** — 上一步生成的私人令牌
-
-保存后状态变为黄色"已配置 · 手动"。随时可以点击"改用 OAuth 授权"升级。
-
-## 部署
-
-1. 点击 Gridea Pro 顶部的 **同步** 按钮
-2. 等待渲染和推送完成
-
-## 开启 Gitee Pages 服务
-
-:::caution
-首次部署后，需要在 Gitee 仓库中手动开启 Pages 服务：
-:::
-
-1. 进入 Gitee 仓库页面
-2. 点击 **服务** > **Gitee Pages**
-3. 选择部署分支（与 Gridea Pro 中配置的一致）
-4. 点击 **启动**
-5. 后续更新部署后，需要点击 **更新** 按钮刷新页面
-
-## 自定义域名
-
-1. 在 Gitee Pages 设置页面中填写自定义域名
-2. 在域名 DNS 服务商处添加 CNAME 记录，指向 `username.gitee.io`
-3. 等待 DNS 生效
-
-## 注意事项
-
-- Gitee Pages 免费版需要手动点击「更新」才能刷新部署内容
-- Gitee Pages Pro（付费版）支持自动部署和自定义域名 HTTPS
-- Gitee 默认分支为 `master`，注意与 GitHub 的 `main` 区分
-- OAuth 的 53682 端口占用问题是最常见的授权失败原因，排查时优先检查这里
-
-关于 OAuth 的整体机制、令牌存储、在平台侧彻底撤销的意义等，请参阅 [OAuth 授权总览](/docs/deployment/oauth/)。
+现行 Gridea Pro 不再发起 Gitee Pages OAuth 授权，也不提供它的手动令牌入口。如果确认不再使用旧授权，可自行在 [Gitee 账号的第三方应用管理](https://gitee.com/profile/applications)核对并撤销对应授权；旧令牌若还用于自己的其他仓库或自动化，先确认影响范围，不要无差别撤销。使用其他现行平台时，请创建该平台需要的凭据，不复用 Gitee 令牌。

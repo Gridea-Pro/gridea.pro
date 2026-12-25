@@ -1,14 +1,13 @@
 ---
 title: OAuth 授权总览
-description: Gridea Pro 在"设置 > 网络"中提供 OAuth 一键授权，自动完成令牌获取、仓库创建与配置回填。本文介绍其工作原理、各平台差异、取消授权方式与安全说明。
+description: Gridea Pro 现行部署平台的授权登录、手动配置、平台差异、取消授权及安全说明。
 ---
 
-从 Gridea Pro 新版开始，**设置 > 网络** 为 GitHub、Gitee、Netlify、Vercel、Cloudflare、EdgeOne Pages 六个平台提供了原生的 OAuth 一键授权，免去"去官网复制 Token → 粘回来 → 手填仓库 / 分支 / 域名"的繁琐流程。
+在 Gridea Pro v1.4.0 的 **设置 > 网络** 中，GitHub、Netlify、Vercel、Cloudflare 和 EdgeOne Pages 五个平台提供授权登录，减少手动配置凭据的步骤；自动建仓、项目回填和授权流程因平台而异。Gitee Pages 已于 v1.2.2 移除，旧站请参见[退役与迁移指南](/docs/deployment/gitee/)。
 
 本页先解释 OAuth 模式的整体工作机制，再给出各平台的差异对照。如果你只关心某个平台的操作步骤，也可以直接跳转到：
 
 - [GitHub Pages OAuth 授权](/docs/deployment/github-pages/#使用-oauth-授权推荐)
-- [Gitee Pages OAuth 授权](/docs/deployment/gitee/#使用-oauth-授权推荐)
 - [Netlify OAuth 授权](/docs/deployment/netlify/#使用-oauth-授权)
 - [Vercel OAuth 授权](/docs/deployment/vercel/#使用-oauth-授权)
 - [Cloudflare 授权登录](/docs/deployment/cloudflare/#使用授权登录推荐)
@@ -19,7 +18,6 @@ description: Gridea Pro 在"设置 > 网络"中提供 OAuth 一键授权，自�
 | 平台 | OAuth 授权 | 手动 Token | 自动建仓 | 自动回填仓库/域名 |
 |------|-----------|-----------|---------|------------------|
 | **GitHub Pages** | 支持 | 支持 | 支持 | 支持 |
-| **Gitee Pages** | 支持 | 支持 | 支持 | 支持 |
 | **Netlify** | 支持 | 支持 | 不涉及 | 不涉及（Site ID 需手填） |
 | **Vercel** | 支持 | 支持 | 不涉及 | 项目名 / 域名自动回填 |
 | **Cloudflare** | 支持 | 支持 | 不涉及 | 项目名 / 默认网址自动回填 |
@@ -34,7 +32,7 @@ description: Gridea Pro 在"设置 > 网络"中提供 OAuth 一键授权，自�
 
 ## 工作原理
 
-Gridea Pro 的 OAuth 在本地完成标准的 "Authorization Code" 流程，整个过程**不经过 Gridea Pro 的任何服务器**，令牌只会在你的机器、你的浏览器与平台官方服务器之间流转：
+以下以 GitHub 等使用本地回调的授权流程为例。不同平台有各自的登录、回调和凭据更新机制；Cloudflare 和 EdgeOne 的具体流程请阅读各自指南。
 
 ```
 ┌──────────────┐   1. 点击 OAuth    ┌────────────┐
@@ -45,7 +43,7 @@ Gridea Pro 的 OAuth 在本地完成标准的 "Authorization Code" 流程，整�
        ▼                                   │
 ┌──────────────┐   3. 登录并授权    ┌──────▼─────┐
 │ 平台授权页面   │ <────────────────> │ 平台 API   │
-│ (GitHub/Gitee│                    │            │
+│ (GitHub      │                    │            │
 │  /Netlify等) │   4. 回调带 code   └──────┬─────┘
 └──────────────┘ ───────────────────────>  │
                                            │ 5. 用 code 换 access_token
@@ -67,7 +65,7 @@ Gridea Pro 的 OAuth 在本地完成标准的 "Authorization Code" 流程，整�
 7. 浏览器窗口显示一张带 Gridea Pro logo 的"授权成功"页面，可以关闭。应用内该平台卡片变为绿色"已连接"状态。
 
 :::note
-整个流程中 Gridea Pro 官方没有任何服务器参与。`client_id` 是每个平台 App 的公开标识，`client_secret` 嵌入在桌面端二进制中用于换 Token，这是桌面端 OAuth 的标准做法（参考 RFC 8252）。`access_token` 永远不会上传任何第三方服务器。
+使用平台授权页面而不是把账号密码直接交给应用；不要复制或共享返回的令牌。具体授权参数、权限与安全机制以相应平台及当前客户端实现为准。
 :::
 
 ### 本地回调端口
@@ -77,11 +75,10 @@ Gridea Pro 的 OAuth 在本地完成标准的 "Authorization Code" 流程，整�
 | 平台 | 端口策略 | 原因 |
 |------|---------|------|
 | GitHub | **随机端口**（启动时申请一个空闲端口） | GitHub OAuth App 允许 `http://127.0.0.1` 前缀 + 任意端口 |
-| Gitee | **固定 53682** | Gitee 要求回调 URL 与注册时完全一致，不允许任意端口 |
 | Netlify | **随机端口** | Netlify 允许回调域名匹配即可 |
 | Vercel | **固定 53683** | Vercel Integration 注册时固定了回调路径 |
 
-如果你的操作系统或防火墙占用了 53682 / 53683 端口，Gitee / Vercel 的 OAuth 会失败。此时请关闭占用该端口的其他进程后重试，或改用手动 Token 模式。
+如果本机的 53683 端口已被占用，Vercel 的授权可能失败。此时请关闭占用该端口的其他进程后重试，或改用手动 Token 模式。
 
 ### 超时与取消
 
@@ -108,7 +105,6 @@ Gridea Pro 把 `access_token` 这类**敏感数据**放进操作系统的凭据�
 | 平台 | Keychain Key |
 |------|--------------|
 | GitHub | `github:token` |
-| Gitee | `gitee:token` |
 | Netlify | `netlify:netlifyAccessToken` |
 | Vercel | `vercel:token` |
 
@@ -127,7 +123,6 @@ Gridea Pro 把 `access_token` 这类**敏感数据**放进操作系统的凭据�
 "断开连接"只会删除 **本机** 上的令牌，**不会**在平台方调用 API 吊销这张令牌。如果你担心令牌在其他地方被误用（例如设备丢失），请**同时到平台官网撤销 Gridea Pro 的授权**：
 
 - **GitHub**：<https://github.com/settings/applications> → 找到 Gridea Pro → **Revoke**
-- **Gitee**：<https://gitee.com/profile/applications> → "第三方应用" → 取消授权
 - **Netlify**：<https://app.netlify.com/user/applications> → "Authorized applications" → Revoke
 - **Vercel**：<https://vercel.com/dashboard/integrations> → Gridea Pro → Configure → **Remove Integration**
 
@@ -152,22 +147,21 @@ Gridea Pro 把 `access_token` 这类**敏感数据**放进操作系统的凭据�
 ## 常见问题
 
 **浏览器打开授权页后一直白屏 / 无法跳回应用？**
-多半是本地端口被占用。对于 Gitee / Vercel，请确认 53682 / 53683 没有被 Charles、VPN 客户端、Docker 容器等占用。GitHub / Netlify 使用随机端口，一般不会冲突。
+可能是本地回调端口被占用。对于 Vercel，请确认 53683 没有被其他进程占用。GitHub / Netlify 使用随机端口，一般不会冲突。
 
 **授权成功但仓库没有自动创建？**
-只有 GitHub 和 Gitee 支持"授权后自动建仓"，且只在 `{username}.github.io` / `{username}` 仓库不存在时才会创建。如果你希望用其他仓库名，请先去平台手动创建，然后在 Gridea Pro 中修改仓库字段后再同步。
+GitHub 支持授权后自动建仓，目标是尚不存在的 `{username}.github.io` 仓库。如果你希望用其他仓库名，请先去平台手动创建，然后在 Gridea Pro 中修改仓库字段后再同步。
 
 **断开连接后别的设备上的 Gridea Pro 还能推送吗？**
 能——因为令牌是存在各自操作系统的 Keychain 中的，断开只影响本机。若要彻底吊销，请参考上面的"同时在平台官网撤销"。
 
 **OAuth 和手动 Token 推送权限有区别吗？**
-没有。两种方式最终都是用 `access_token` 调 Git 推送 / REST API，权限完全一致。OAuth 的优势只是省去"去官网创建 Token、勾选 scope、复制粘贴"的步骤，并能自动回填配置。
+两种方式都需要该平台实际授予足够的权限；不能假定不同令牌具有完全相同的权限或有效期。授权登录通常可以减少手动创建令牌的步骤。
 
 ---
 
 下一步，前往对应平台的部署文档查看完整操作截图与字段说明：
 
 - [GitHub Pages 部署](/docs/deployment/github-pages/)
-- [Gitee Pages 部署](/docs/deployment/gitee/)
 - [Netlify 部署](/docs/deployment/netlify/)
 - [Vercel 部署](/docs/deployment/vercel/)

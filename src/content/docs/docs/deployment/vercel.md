@@ -11,7 +11,7 @@ Vercel 提供全球边缘网络、自动 HTTPS 和极速部署，非常适合静
 
 ## 使用 OAuth 授权
 
-Gridea Pro 在 Vercel Marketplace 上注册了一个 **Vercel Integration**（slug: `gridea-pro`）。这个 Integration 使用的是 Vercel 的 App 级授权而非标准 OAuth 2.0，流程与 GitHub/Gitee 略有不同。
+Gridea Pro 在 Vercel Marketplace 上注册了一个 **Vercel Integration**（slug: `gridea-pro`）。这个 Integration 使用的是 Vercel 的 App 级授权而非标准 OAuth 2.0，流程与 GitHub 略有不同。
 
 ### 授权步骤
 
@@ -37,7 +37,7 @@ Gridea Pro 在 Vercel Marketplace 上注册了一个 **Vercel Integration**（sl
 7. 浏览器显示"授权成功"页面，应用内卡片变为绿色"已连接 · OAuth"。
 
 :::caution
-**Vercel 必须使用固定端口 53683**。Vercel Integration 在 Marketplace 注册时只能填一个固定回调地址，Gridea Pro 用了 `http://127.0.0.1:53683/oauth/callback`。如果这个端口被占用（例如另一个 Vercel 应用、LSP 服务器、代理工具），OAuth 会失败。排查方法与 Gitee 类似：macOS 用 `lsof -nP -iTCP:53683 -sTCP:LISTEN`，Windows 用 `netstat -ano | findstr :53683`。
+**Vercel 必须使用固定端口 53683**。Vercel Integration 在 Marketplace 注册时只能填一个固定回调地址，Gridea Pro 用了 `http://127.0.0.1:53683/oauth/callback`。如果这个端口被占用（例如另一个 Vercel 应用、LSP 服务器、代理工具），OAuth 会失败。可按系统排查端口占用：macOS 用 `lsof -nP -iTCP:53683 -sTCP:LISTEN`，Windows 用 `netstat -ano | findstr :53683`。
 :::
 
 ### 授权成功后自动回填的字段
@@ -53,7 +53,7 @@ Gridea Pro 在 Vercel Marketplace 上注册了一个 **Vercel Integration**（sl
 `<username>-blog` 只是一个**默认建议**，你可以在授权后立即把项目名改成任何合法的 Vercel 项目名（只能含小写字母、数字、连字符，长度 ≤ 100）。改完后站点域名也需要相应修改为 `https://<新项目名>.vercel.app`。
 
 :::note
-与 GitHub / Gitee 不同，OAuth 授权后 Gridea Pro **不会**自动在 Vercel 上创建项目。项目会在你**第一次点击同步**时由 Vercel Deployment API 创建：
+与 GitHub 不同，OAuth 授权后 Gridea Pro **不会**自动在 Vercel 上创建项目。项目会在你**第一次点击同步**时由 Vercel Deployment API 创建：
 ```
 POST https://api.vercel.com/v13/deployments
 {

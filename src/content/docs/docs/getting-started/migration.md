@@ -166,7 +166,7 @@ gridea/
 
 Gridea Pro 重新设计了部署配置的存储方式，**不会自动读取旧版的平台配置**。你需要在「设置」中重新填写：
 
-- 平台选择（GitHub / Gitee / Vercel / Netlify / SFTP 等）
+- 从[现行部署方式](/docs/deployment/)中选择平台（GitHub、Vercel、Netlify、Cloudflare、EdgeOne、ESA、Coding 或 SFTP/FTP）。若旧站使用 Gitee Pages，请先阅读[退役与托管迁移说明](/docs/deployment/gitee/)；v1.2.2 起该平台不再提供。
 - 仓库地址、Token、分支等信息
 
 旧版的 `setting.json` 中相关字段不会被覆盖，可以参照它手动填写。
