@@ -24,6 +24,11 @@ class SiteGateTest(unittest.TestCase):
                 '<body><h1 id="heading">Demo</h1><main><a href="/docs/#heading">Docs</a></main></body></html>',
                 encoding="utf-8",
             )
+        download = self.root / "download/index.html"
+        choices = "".join(f'<a href="#download-{os}">{os}</a><section id="download-{os}">'
+                          f'<a href="https://github.com/Gridea-Pro/gridea-pro/releases/download/v1/example-{os}" aria-label="Download {os}">Download</a></section>'
+                          for os in ("macos", "windows", "linux"))
+        download.write_text(download.read_text().replace("</main>", choices + "</main>"), encoding="utf-8")
         ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
         (self.root / "sitemap-index.xml").write_text(
             f'<sitemapindex xmlns="{ns}"><sitemap><loc>https://gridea.pro/sitemap-0.xml</loc></sitemap></sitemapindex>'
@@ -61,6 +66,14 @@ class SiteGateTest(unittest.TestCase):
     def test_sitemap(self):
         self.update("sitemap-0.xml", "<url><loc>https://gridea.pro/docs/</loc></url>", "")
         self.assertTrue(any("Sitemap differs" in e for e in verify(self.root)))
+
+    def test_download_choices(self):
+        self.update("download/index.html", 'href="#download-macos"', 'href="#heading"')
+        self.assertTrue(any("missing explicit static platform choices" in e for e in verify(self.root)))
+
+    def test_download_asset_labels(self):
+        self.update("download/index.html", 'aria-label="Download macos"', 'aria-label="Download windows"')
+        self.assertTrue(any("distinct accessible download names" in e for e in verify(self.root)))
 
     def test_search(self):
         (self.root / "pagefind/pagefind.js").unlink()

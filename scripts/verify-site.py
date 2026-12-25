@@ -18,6 +18,7 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.ids: set[str] = set()
         self.links: list[str] = []
+        self.release_assets: list[tuple[str, str]] = []
         self.canonical: list[str] = []
         self.alternates: dict[str, str] = {}
         self.lang = ""
@@ -42,6 +43,9 @@ class Page(HTMLParser):
             self._title = True
         elif tag == "a" and a.get("href"):
             self.links.append(a["href"])
+            destination = urlsplit(a["href"])
+            if destination.netloc == "github.com" and destination.path.startswith("/Gridea-Pro/gridea-pro/releases/download/"):
+                self.release_assets.append((a["href"], a.get("aria-label") or ""))
         elif tag == "meta" and a.get("name") == "description":
             self.description = a.get("content") or ""
         elif tag == "meta" and (a.get("name") or "").lower() == "robots":
@@ -139,6 +143,13 @@ def verify(root: Path) -> list[str]:
                         errors.append(f"{path}: hreflang language mismatch {address}")
                     if page.noindex or peer.noindex:
                         errors.append(f"{path}: hreflang points to noindex page {address}")
+    if download := pages.get("/download/"):
+        platforms = {"download-macos", "download-windows", "download-linux"}
+        if not platforms <= download.ids or not {f"#{name}" for name in platforms} <= set(download.links):
+            errors.append("/download/: missing explicit static platform choices")
+        labels = [label for _, label in download.release_assets]
+        if not labels or any(not label.strip() for label in labels) or len(set(labels)) != len(labels):
+            errors.append("/download/: release assets need distinct accessible download names")
     try:
         actual = sitemap_urls(root)
         expected = {ORIGIN + path for path, page in pages.items() if not page.noindex}
