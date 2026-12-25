@@ -3,26 +3,27 @@ title: 基础配置
 description: 配置 Gridea Pro 的站点信息、远程仓库连接和主题选择，让博客准备就绪。
 ---
 
-首次启动 Gridea Pro 后，你需要完成几项基础配置，包括站点信息、远程仓库和主题选择。
+首次启动 Gridea Pro 后，你需要完成几项基础配置，包括站点信息、发布目标与主题选择。以下以 v1.4.0 为准。
 
 ## 站点信息
 
-在 Gridea Pro 侧边栏点击 **设置**，进入"基础设置"面板：
+在 Gridea Pro 左侧边栏点击 **主题**，切换到 **基础配置** 标签页：
 
 | 配置项 | 说明 | 示例 |
 |--------|------|------|
 | 站点名称 | 博客的显示名称 | `我的技术博客` |
 | 站点描述 | 一句话介绍，用于 SEO | `记录编程学习与思考` |
-| 头像 | 博主头像图片 | 上传或输入 URL |
-| 站点域名 | 博客的访问地址 | `https://blog.example.com` |
+| 头像 | 博主头像图片 | 上传图片 |
+| 网站作者 | 作者显示名称 | `我的名字` |
+| 站点语言 | 用于 RSS、sitemap 等 | 简体中文 |
 
 :::tip
-站点域名对应模板变量 `config.domain`，务必包含协议头（`https://`）且不要加尾部斜杠。这个值会直接用于生成 RSS、Open Graph 等元信息中的绝对链接。
+发布域名在左侧边栏的 **配置** 页选择具体平台设置。v1.4.0 渲染时如果已经有主题域名配置，则优先用该值；否则使用当前发布设置的 CNAME（非空时）或平台域名，生成 RSS、SEO 等绝对链接时以此口径为基础。配置后请通过预览/实际发布核对。
 :::
 
 ## 远程仓库配置
 
-Gridea Pro 通过 Git、平台 API 或 SFTP/FTP 将生成的静态文件发布到目标托管服务。在 **设置 > 网络** 中，每个平台都是一张独立的卡片，你可以在同一个应用里同时配置多个平台。
+Gridea Pro 通过 Git、平台 API 或 SFTP/FTP 将生成的静态文件发布到目标托管服务。在左侧边栏 **配置** 页中，每个平台都是一张独立的卡片，你可以在同一个应用里同时配置多个平台。
 
 ### OAuth 一键授权（推荐）
 
@@ -33,7 +34,7 @@ Gridea Pro 通过 Git、平台 API 或 SFTP/FTP 将生成的静态文件发布�
 1. Gridea Pro 在本地 `127.0.0.1` 启动一次性回调服务。
 2. 用系统默认浏览器打开平台的授权页面。
 3. 你登录并点 **同意授权**，平台把浏览器跳回本地回调。
-4. Gridea Pro 用回调参数换取 `access_token`，并将其写入系统 Keychain（macOS）、凭据管理器（Windows）或 Secret Service（Linux）。
+4. Gridea Pro 完成授权后使用其本地凭据存储机制保存授权信息；不同系统的凭据后端及可用性可能不同。不要将实际令牌写进公开文章或发布仓库。
 5. 支持相应回填的字段会自动填入卡片；其他字段须按照平台指南手动配置。
 
 每个平台的具体差异（固定端口 vs 随机端口、是否自动建仓、哪些字段需要手填、如何取消授权等）请参见 [OAuth 授权总览](/docs/deployment/oauth/) 以及对应平台的部署文档：
@@ -46,12 +47,12 @@ Gridea Pro 通过 Git、平台 API 或 SFTP/FTP 将生成的静态文件发布�
 
 ### 手动配置 Token
 
-如果所在网络无法完成 OAuth 流程（例如回调端口被占用、无法打开平台登录页）或者需要推送到**私有仓库**，可以在卡片上点击 **手动配置**，填写：
+如果所在网络无法完成 OAuth 流程（例如回调端口被占用、无法打开平台登录页）或者需要在 GitHub 使用手动凭据（例如私有仓库），可在平台卡片点击 **手动配置**。字段是按平台变化的，以下为 GitHub/Coding 的 Git 类型示例：
 
 1. **仓库地址** — 格式如 `https://github.com/<用户名>/<仓库>`
 2. **分支** — 填写实际目标仓库的发布分支，例如 `main`
 3. **用户名 / 邮箱** — 作为 Git 提交的 author
-4. **Token** — 从平台后台生成的个人访问令牌
+4. **令牌** — 从平台后台生成的个人访问令牌；若平台认证要求令牌用户名，填写相应字段
 
 #### GitHub 手动配置示例
 
@@ -59,21 +60,21 @@ Gridea Pro 通过 Git、平台 API 或 SFTP/FTP 将生成的静态文件发布�
 平台: GitHub
 仓库: https://github.com/username/username.github.io
 分支: main
-Token: ghp_xxxxxxxxxxxxxxxxxxxx
+Token: <你的实际令牌>
 域名: https://username.github.io
 ```
 
 :::caution
-GitHub Personal Access Token 需要勾选 `repo` 权限。Token 仅在创建时显示一次，请妥善保存。手动配置的 Token 同样会被 Gridea Pro 存入系统 Keychain，不会以明文写进配置文件。
+GitHub 经典 Personal Access Token 的权限需满足真实目标仓库访问；私有仓库使用经典令牌时请按 [GitHub Pages 手动配置说明](/docs/deployment/github-pages/) 核对 `repo` 权限。凭据应妥善保存，不公开、不放进站点源备份文档。对于 Git 发布，v1.4.0 向配置的目标分支强制推送生成产物，建议使用专用发布分支。
 :::
 
 :::tip
-手动配置之后，卡片状态会显示为"已配置 · 手动"。随时可以点 **改用 OAuth 授权** 一键升级到 OAuth 模式——升级过程会覆盖原有的 Token，但不会删除仓库内容。
+手动配置后检查卡片的已配置状态并确保平台已启用。支持 OAuth 的五种平台可以按对应指南改用授权登录；Coding、ESA 与 SFTP/FTP 走其实际手动配置流程。
 :::
 
 ## 导航菜单
 
-在 **设置 > 菜单** 中管理导航链接。每个菜单项对应模板变量中的 `menu.name` 和 `menu.link`。
+在左侧边栏 **菜单** 页中管理导航链接。每个菜单项对应模板变量中的 `menu.name` 和 `menu.link`。
 
 推荐配置以下基础菜单：
 
@@ -84,7 +85,7 @@ GitHub Personal Access Token 需要勾选 `repo` 权限。Token 仅在创建时�
 
 ## 主题选择
 
-在 **设置 > 主题** 中浏览和切换主题。Gridea Pro 内置了几款默认主题，你也可以安装社区主题。
+在左侧边栏 **主题** 的主题选择页浏览和切换主题。Gridea Pro 内置了几款默认主题，你也可以安装社区主题。
 
 每个主题可能有独立的配置选项（通过 `theme_config` 在模板中访问），切换主题后请检查主题设置面板，根据需要调整颜色、布局等选项。
 
@@ -94,14 +95,16 @@ GitHub Personal Access Token 需要勾选 `repo` 权限。Token 仅在创建时�
 
 ## 数据存储位置
 
-Gridea Pro 的所有数据存储在本地：
+v1.4.0 的默认站点源路径是用户主目录下的 `Documents/Gridea Pro`；如果偏好设置的站点列表中已配置有效活跃站点，应用使用该站点的实际路径。以下为默认路径示例：
 
 | 平台 | 默认路径 |
 |------|----------|
-| macOS | `~/Documents/Gridea` |
-| Windows | `C:\Users\<用户名>\Documents\Gridea` |
-| Linux | `~/Documents/Gridea` |
+| macOS | `~/Documents/Gridea Pro` |
+| Windows | `C:\Users\<用户名>\Documents\Gridea Pro` |
+| Linux | `~/Documents/Gridea Pro` |
 
-该目录包含文章源文件、主题、图片和配置数据。建议定期备份此目录。
+站点源目录包含 `posts/`、`themes/`、图片与 `config/` 等；可通过侧栏底部齿轮「设置」打开偏好设置，在「站点」页添加、选中实际目录。建议备份完整源数据，不仅备份 `output/`。账号凭据、应用全局站点列表和第三方评论等不一定都在站点目录里，不应仅以目录备份证明完整恢复。详见[从 Gridea 迁移](/docs/getting-started/migration/)。
 
 完成配置后，前往[写第一篇文章](/docs/getting-started/first-post/)开始创作。
+
+**版本依据：** [主题基础配置界面](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/frontend/src/views/theme/components/SiteInfoSetting.vue)、[侧边栏路由](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/frontend/src/layouts/MainLayout.vue)、[平台配置界面](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/frontend/src/views/settings/components/BasicSetting.vue)、[站点启动目录](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/backend/pkg/boot/boot.go)、[域名解析规则](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/backend/internal/domain/setting.go)。
