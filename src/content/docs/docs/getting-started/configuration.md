@@ -11,11 +11,11 @@ description: 配置 Gridea Pro 的站点信息、远程仓库连接和主题选�
 
 | 配置项 | 说明 | 示例 |
 |--------|------|------|
-| 站点名称 | 博客的显示名称 | `我的技术博客` |
-| 站点描述 | 一句话介绍，用于 SEO | `记录编程学习与思考` |
+| 网站名称 | 博客的显示名称 | `我的技术博客` |
+| 网站描述 | 一句话介绍，用于 SEO | `记录编程学习与思考` |
 | 头像 | 博主头像图片 | 上传图片 |
 | 网站作者 | 作者显示名称 | `我的名字` |
-| 站点语言 | 用于 RSS、sitemap 等 | 简体中文 |
+| 站点语言 | 用于 RSS、PWA 等语言元数据 | 简体中文 |
 
 :::tip
 发布域名在左侧边栏的 **配置** 页选择具体平台设置。v1.4.0 渲染时如果已经有主题域名配置，则优先用该值；否则使用当前发布设置的 CNAME（非空时）或平台域名，生成 RSS、SEO 等绝对链接时以此口径为基础。配置后请通过预览/实际发布核对。
@@ -87,10 +87,10 @@ GitHub 经典 Personal Access Token 的权限需满足真实目标仓库访问�
 
 在左侧边栏 **主题** 的主题选择页浏览和切换主题。Gridea Pro 内置了几款默认主题，你也可以安装社区主题。
 
-每个主题可能有独立的配置选项（通过 `theme_config` 在模板中访问），切换主题后请检查主题设置面板，根据需要调整颜色、布局等选项。
+每个主题可能有独立的配置选项（例如 Jinja2/Pongo2 模板可通过 `theme_config` 访问相应自定义值），切换主题后请检查主题设置面板，根据需要调整颜色、布局等选项。
 
 :::note
-主题配置与站点配置是独立的。`config` 对象存放站点级信息（域名、名称等），`theme_config` 存放主题自定义选项（主题色、布局开关等）。详见[模板变量参考](/docs/reference/template-variables/)。
+站点共用配置与各主题的自定义配置分别保存。不同引擎的模板变量访问方式见对应主题文档。详见[模板变量参考](/docs/reference/template-variables/)。
 :::
 
 ## 数据存储位置
@@ -107,4 +107,4 @@ v1.4.0 的默认站点源路径是用户主目录下的 `Documents/Gridea Pro`�
 
 完成配置后，前往[写第一篇文章](/docs/getting-started/first-post/)开始创作。
 
-**版本依据：** [主题基础配置界面](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/frontend/src/views/theme/components/SiteInfoSetting.vue)、[侧边栏路由](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/frontend/src/layouts/MainLayout.vue)、[平台配置界面](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/frontend/src/views/settings/components/BasicSetting.vue)、[站点启动目录](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/backend/pkg/boot/boot.go)、[域名解析规则](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/backend/internal/domain/setting.go)。
+**版本依据：** [主题基础配置界面](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/frontend/src/views/theme/components/SiteInfoSetting.vue)、[侧边栏路由](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/frontend/src/layouts/MainLayout.vue)、[平台配置界面](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/frontend/src/views/settings/components/BasicSetting.vue)、[站点启动目录](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/backend/pkg/boot/boot.go)、[域名解析规则](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/backend/internal/domain/setting.go)、[RSS 生成](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/backend/internal/engine/seo_generator.go)、[PWA 语言元数据](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/backend/internal/engine/pwa_generator.go)。
