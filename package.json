@@ -10,7 +10,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "check:site": "python3 scripts/verify-site.py",
-    "test:site": "python3 -m unittest discover -s tests -p test_verify_site.py"
+    "test:site": "python3 -m unittest discover -s tests -p test_verify_site.py && node --test tests/download-recommendation.test.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "7.4.0",
