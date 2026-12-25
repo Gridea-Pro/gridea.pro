@@ -66,7 +66,7 @@ description: 使用闪念笔记快速捕捉灵感，支持标签、图片附件�
 | 编辑器 | 简单文本框 | Tiptap 富文本 / CodeMirror Markdown 源码编辑器 |
 
 :::tip
-借助 AI 助手的「闪念成文」功能，你可以将多条相关闪念整理为一篇完整的文章。详见 [AI 助手](/docs/features/ai-assistant)。
+连接支持 MCP Prompt 的外部 AI 客户端后，可使用「闪念成文」（`memo_to_post`）模板将相关闪念整理为一篇完整的文章。这不是桌面编辑器内直接生成文章的按钮。详见 [AI 助手](/docs/features/ai-assistant)。
 :::
 
 ## 数据存储
