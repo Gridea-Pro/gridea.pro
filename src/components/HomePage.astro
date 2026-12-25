@@ -28,19 +28,19 @@ const t = en ? {
   proof: [['Free', 'and open source'], ['3', 'platforms'], [themeCount, 'themes'], ['Gridea', 'compatible']],
   featuresLabel: 'Features', featuresH2: 'Every detail,<br>designed for writers',
   featuresP: 'No command line and no configuration files. Open Gridea Pro and start writing; publishing takes a single click.',
-  f1h: 'Markdown editor with live preview',
-  f1p: 'A built-in Markdown editor powered by Monaco, the engine behind VS Code, with live preview as you type. It supports syntax highlighting, KaTeX math, footnotes, task lists and an automatic table of contents.',
-  f1tabs: ['Edit', 'Preview', 'Split'],
+  f1h: 'Rich-text and Markdown source editing',
+  f1p: 'Switch between a rich-text editor powered by Tiptap and a Markdown source editor powered by CodeMirror. Write visually or edit the source, with support for code blocks, math, footnotes and task lists.',
+  f1tabs: ['Rich text', 'Source'],
   f2h: 'Three template engines, a growing theme library',
   f2p: `Themes can be written in Jinja2 (Pongo2), Go Templates or EJS. Several themes ship with the app and switch in one click; each theme declares its own settings, which appear as a visual form in the app. The official theme repository already offers ${themeCount} themes.`,
   f3h: 'One-click publishing to multiple platforms',
-  f3p: 'Build and publish your site with one click to GitHub Pages, Netlify, Vercel, Coding Pages or your own server over SFTP / FTP, and enable several targets at once. A Git engine written in pure Go means no system Git is required. GitHub, Netlify and Vercel sign in with OAuth, and credentials are stored in the system keychain.',
+  f3p: 'Build and publish your site to any of the eight built-in destinations in v1.4.0: GitHub Pages, Netlify, Vercel, Cloudflare, Tencent Cloud EdgeOne Pages, Alibaba Cloud ESA Pages, Coding Pages, or SFTP / FTP. Enable several targets at once. The first five offer authorization sign-in; Git publishing uses a Go Git engine without requiring system Git.',
   deploy: [['Build static files', '23 pages generated in 328.26 ms'], ['Push to GitHub', 'commit: update 3 posts'], ['Deployed', 'https://yourname.github.io']],
   capLabel: 'More capabilities', capH2: 'Everything a personal blog needs',
   capP: 'Beyond writing and publishing, Gridea Pro covers the rest of running a blog.',
   caps: [
     ['Memos', 'Capture ideas as short notes with #tags and image attachments, and review them on an activity heatmap.'],
-    ['AI and MCP', 'A built-in MCP server with 36 tools lets AI assistants such as Claude and Cursor manage your blog. You can also connect OpenAI, Anthropic, Gemini, DeepSeek and other model providers.'],
+    ['AI and MCP', 'The v1.4.0 MCP server exposes 41 tools by default for blog management and rendering, with publishing as a 42nd, explicitly enabled tool. You can also connect OpenAI, Anthropic, Gemini, DeepSeek and other model providers.'],
     ['SEO built in', 'Generates sitemap.xml, RSS / Atom feeds and robots.txt, with Open Graph, Twitter Card and JSON-LD structured data.'],
     ['Comments', 'Enable Gitalk, Giscus, Disqus, Valine, Waline, Twikoo or Cusdis with a checkbox, and reply to comments inside the app.'],
     ['Image CDN', 'Uploads images to a CDN on publish, keeping your site repository small and pages fast.'],
@@ -85,19 +85,19 @@ const t = en ? {
   proof: [['开源免费', 'GPL-3.0 协议'], ['三大平台', 'macOS · Windows · Linux'], [themeCount, '款主题'], ['源自 Gridea', '兼容原有站点与主题']],
   featuresLabel: '功能特性', featuresH2: '为写作者精心打造的<br>每一个细节',
   featuresP: '无需命令行，无需配置文件。打开 Gridea Pro 即可开始写作，发布只需一次点击。',
-  f1h: '实时预览的 Markdown 编辑器',
-  f1p: '内置基于 Monaco（VS Code 同款引擎）的 Markdown 编辑器，书写的同时实时预览。支持代码高亮、KaTeX 数学公式、脚注、任务列表与自动目录。',
-  f1tabs: ['编辑', '预览', '分屏'],
+  f1h: '富文本与 Markdown 源码编辑',
+  f1p: '内置基于 Tiptap 的富文本编辑器与基于 CodeMirror 的 Markdown 源码编辑器，可自由切换。支持代码块、数学公式、脚注与任务列表。',
+  f1tabs: ['富文本', '源码'],
   f2h: '三种模板引擎，持续扩充的主题库',
   f2p: `主题可使用 Jinja2（Pongo2）、Go Templates 或 EJS 编写。客户端内置多款主题，一键切换；主题参数由主题自行声明，在应用内以表单形式可视化配置。官方主题仓库已收录 ${themeCount} 款主题。`,
   f3h: '一键发布，多平台同时上线',
-  f3p: '写完文章，一次点击即可完成构建与发布。支持 GitHub Pages、Netlify、Vercel、Coding Pages 以及通过 SFTP / FTP 发布到自有服务器，可同时启用多个平台。内置纯 Go 实现的 Git 引擎，无需安装系统 Git；GitHub、Netlify、Vercel 支持 OAuth 授权登录，凭据保存在系统钥匙串中。',
+  f3p: 'v1.4.0 内置八个部署入口：GitHub Pages、Netlify、Vercel、Cloudflare、腾讯云 EdgeOne Pages、阿里云 ESA Pages、Coding Pages 及 SFTP / FTP，可同时启用多个平台。前五个平台支持授权登录；Git 发布使用 Go 实现的 Git 引擎，无需安装系统 Git。',
   deploy: [['构建静态文件', '已生成 23 个页面，耗时 328.26 ms'], ['推送至 GitHub', 'commit: update 3 posts'], ['部署完成', 'https://yourname.github.io']],
   capLabel: '更多能力', capH2: '个人博客需要的，都已具备',
   capP: '除了写作与发布，Gridea Pro 也覆盖了运营一个博客的其他环节。',
   caps: [
     ['闪念', '以短笔记随手记录灵感，支持 #标签与图片附件，并以热力图回顾记录频率。'],
-    ['AI 与 MCP', '内置 MCP 服务，提供 36 个工具，Claude、Cursor 等 AI 助手可直接管理博客；也可接入 OpenAI、Anthropic、Gemini、DeepSeek 等模型服务。'],
+    ['AI 与 MCP', 'v1.4.0 的 MCP 服务默认提供 41 个博客管理与渲染工具，显式启用发布后增加第 42 个工具；也可接入 OpenAI、Anthropic、Gemini、DeepSeek 等模型服务。'],
     ['内置 SEO', '自动生成 sitemap.xml、RSS / Atom 订阅与 robots.txt，并输出 Open Graph、Twitter Card 与 JSON-LD 结构化数据。'],
     ['评论系统', '勾选即可启用 Gitalk、Giscus、Disqus、Valine、Waline、Twikoo、Cusdis 七种评论系统，并在应用内回复评论。'],
     ['CDN 图床', '发布时自动把图片上传至 CDN 图床，保持站点仓库轻量，页面加载更快。'],
@@ -216,7 +216,7 @@ const check = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" strok
     </div>
     <div class="feature-row reveal">
       <div class="feature-text"><div class="feature-number">01</div><h3>{t.f1h}</h3><p>{t.f1p}</p></div>
-      <div class="feature-visual"><div class="feature-editor-mock"><div class="feature-editor-bar"><span class="feat-dot"></span><span class="feat-dot"></span><span class="feat-dot"></span></div><div class="feature-editor-body"><div class="feat-toolbar"><span class="feat-tool active">{t.f1tabs[0]}</span><span class="feat-tool">{t.f1tabs[1]}</span><span class="feat-tool">{t.f1tabs[2]}</span></div><div class="feat-line-h"></div><div class="feat-line-p"></div><div class="feat-line-p"></div><div class="feat-line-p"></div><div class="feat-line-p" style="width:45%"></div><div class="feat-line-code"><div class="feat-line-code-line"></div><div class="feat-line-code-line"></div><div class="feat-line-code-line"></div></div></div></div></div>
+      <div class="feature-visual"><div class="feature-editor-mock"><div class="feature-editor-bar"><span class="feat-dot"></span><span class="feat-dot"></span><span class="feat-dot"></span></div><div class="feature-editor-body"><div class="feat-toolbar"><span class="feat-tool active">{t.f1tabs[0]}</span><span class="feat-tool">{t.f1tabs[1]}</span></div><div class="feat-line-h"></div><div class="feat-line-p"></div><div class="feat-line-p"></div><div class="feat-line-p"></div><div class="feat-line-p" style="width:45%"></div><div class="feat-line-code"><div class="feat-line-code-line"></div><div class="feat-line-code-line"></div><div class="feat-line-code-line"></div></div></div></div></div>
     </div>
     <div class="feature-row reverse reveal">
       <div class="feature-text"><div class="feature-number">02</div><h3>{t.f2h}</h3><p>{t.f2p}</p></div>

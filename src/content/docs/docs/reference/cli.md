@@ -9,7 +9,7 @@ description: Gridea Pro v1.4.0 的自动化入口、MCP 服务配置以及命令
 
 ## 使用 MCP 管理博客
 
-[MCP（Model Context Protocol）](https://modelcontextprotocol.io/) 让支持该协议的 AI 助手连接 Gridea Pro。v1.4.0 提供独立的 `gridea-pro-mcp` 程序和 42 个工具，涵盖文章、闪念、分类、标签、主题、设置、渲染及发布等能力。
+[MCP（Model Context Protocol）](https://modelcontextprotocol.io/) 让支持该协议的 AI 助手连接 Gridea Pro。v1.4.0 提供独立的 `gridea-pro-mcp` 程序，默认列出 41 个工具，涵盖文章、闪念、分类、标签、主题、设置及渲染等能力。只有显式设置 `DEPLOY_ENABLED=true` 时才会额外注册 `deploy_site`（共 42 个工具）。
 
 ### 配置 MCP 客户端
 

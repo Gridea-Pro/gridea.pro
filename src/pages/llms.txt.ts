@@ -28,9 +28,10 @@ ${STATEMENT['zh-CN'].standard}
 - Technology: Go, Wails v2, Vue 3
 - Platforms: macOS (Apple silicon, Intel), Windows (x64, ARM64), Linux (AppImage, deb, rpm)
 - License: GPL-3.0
-- Publishing targets: GitHub Pages, Netlify, Vercel, Coding Pages, SFTP / FTP
+- Verified in v1.4.0: eight built-in publishing targets: GitHub Pages, Netlify, Vercel, Cloudflare, Tencent Cloud EdgeOne Pages, Alibaba Cloud ESA Pages, Coding Pages, SFTP / FTP. The first five support authorization sign-in.
+- Editors in v1.4.0: Tiptap rich text and CodeMirror Markdown source; switch between the two modes.
 - Template engines: Jinja2 (Pongo2), Go Templates, EJS; ${themes.length} themes in the official theme repository
-- AI: built-in MCP server (gridea-pro-mcp) for AI assistants such as Claude and Cursor
+- AI: built-in MCP server (gridea-pro-mcp) for AI assistants such as Claude and Cursor. In v1.4.0, 41 tools are listed by default; enabling DEPLOY_ENABLED=true adds deploy_site (42 total).
 - Contact: ${CONTACT_EMAIL}
 
 ## Pages
