@@ -68,27 +68,31 @@ description: 使用标签和分类对博客内容进行多维度组织和管理�
 
 ### 标签页面
 
-主题可以渲染标签列表和标签归档页面。每个标签对象包含：
+主题可以渲染标签列表和标签归档页面。模板中的常用标签字段：
 
 ```
 name    — 标签名称
 slug    — URL 标识
 link    — 渲染层生成的标签链接
-count   — 渲染层统计的关联文章数
+count   — 总览或归档上下文中的关联文章数
 ```
+
+标签总览计数基于已发布文章；标记为「不在列表显示」的文章不出现在标签归档列表，因此总览计数可能与可见文章数不同。
 
 ### 分类页面
 
-每个分类对象包含：
+模板中的常用分类字段：
 
 ```
 name        — 分类名称
 slug        — URL 标识
 link        — 渲染层生成的分类链接
-count       — 渲染层统计的关联文章数
+count       — 总览或归档上下文中的可见文章数
 cover       — 分类封面图
 description — 分类描述
 ```
+
+单篇文章的 `post.tags`、`post.categories` 是关联视图对象，未填充统计计数；不要用这些对象的 `count` 当作全站统计。分类总览与分类归档排除草稿及「不在列表显示」的文章，没有可见文章的分类不会生成单项归档。
 
 :::note
 不同主题的展示方式不同。若分类页缺少专用模板，v1.4.0 渲染层可尝试用标签模板回退；缺失或无效模板仍可能导致相应页面跳过并产生警告。请生成并检查实际归档页面，不仅检查主题配置。
@@ -100,6 +104,5 @@ description — 分类描述
 - **分类保持稳定** — 分类代表博客的主要方向，不宜频繁变动
 - **合理使用 Slug** — Slug 会出现在 URL 中，建议使用简短的英文
 - **颜色有意义** — 给同类标签分配相近颜色，方便在应用内辨认
-
 
 **版本依据：** [正式 v1.4.0](https://github.com/Gridea-Pro/gridea-pro/releases/tag/v1.4.0)、[文章编辑器分类单选实现](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/frontend/src/views/articles/editor/components/ArticleSettingsDrawer.vue)、[保存文章的分类字段](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/frontend/src/views/articles/editor/composables/useArticleForm.ts)、[分类实体](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/backend/internal/domain/category.go)、[模板视图字段](https://github.com/Gridea-Pro/gridea-pro/blob/v1.4.0/backend/internal/template/types.go)。
