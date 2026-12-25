@@ -55,9 +55,9 @@ h3{font-size:20px;font-weight:600;line-height:1.3}
 .download-choice nav ul{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;list-style:none}
 .download-choice nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 24px;border:1px solid var(--border-dark);border-radius:8px;font-weight:600;color:var(--text-primary)}
 .download-choice nav a:hover{border-color:var(--accent);background:var(--accent-light)}
-.download-choice a:focus-visible,.file-dl:focus-visible{outline:2px solid var(--text-primary);outline-offset:4px}
+.download-choice a:focus-visible,.file-dl:focus-visible,.missing-download a:focus-visible{outline:2px solid var(--text-primary);outline-offset:4px}
 .download-choice .choice-help{margin-top:16px;font-size:14px;margin-bottom:0}
-.choice-help a{color:var(--text-primary);text-decoration:underline;text-underline-offset:3px}
+.choice-help a,.missing-download a{color:var(--text-primary);text-decoration:underline;text-underline-offset:3px}
 .dl-more{margin-top:28px;text-align:center;font-size:14px;line-height:1.8;color:var(--text-secondary)}.dl-more a{color:var(--accent)}.dl-more a:hover{color:var(--accent-hover)}
 .dl-platforms{background:var(--bg-alt);padding:80px 0}
 .dl-platforms h2{text-align:center;margin-bottom:48px}
@@ -72,8 +72,8 @@ h3{font-size:20px;font-weight:600;line-height:1.3}
 .file-row{display:flex;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}
 .file-row:last-child{border-bottom:none}
 .file-name{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px;font-weight:500;color:var(--text-body)}
-.file-name .file-ext{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-muted);font-weight:400}
-.file-size{font-size:13px;color:var(--text-muted);margin:0 20px;white-space:nowrap}
+.file-name .file-ext{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-secondary);font-weight:400}
+.file-size{font-size:13px;color:var(--text-secondary);margin:0 20px;white-space:nowrap}
 .file-dl{display:inline-flex;align-items:center;min-height:44px;font-size:13px;font-weight:600;color:var(--text-primary);text-decoration:underline;text-underline-offset:3px;transition:color .15s ease;white-space:nowrap}
 .file-dl:hover{color:var(--text-secondary)}
 .sys-req{padding:80px 0}
@@ -157,7 +157,7 @@ h3{font-size:20px;font-weight:600;line-height:1.3}
           <ul class="file-list">
             {byOs('macos').map((i) => <li class="file-row"><span class="file-name">{i.label} <span class="file-ext">({i.note})</span></span><span class="file-size">{formatSize(i.asset!.size)}</span><a href={i.asset!.browser_download_url} class="file-dl" rel="noopener" aria-label={`下载 macOS ${i.label} (${i.note})`}>下载</a></li>)}
           </ul>
-          {!byOs('macos').length && <p>此版本未提供对应安装包，请查看<a href={stable.html_url} rel="noopener">正式发行资产</a>。</p>}
+          {!byOs('macos').length && <p class="missing-download">此版本未列出对应安装包，请查看<a href={stable.html_url} rel="noopener">正式发行资产</a>。</p>}
         </section>
         <section class="platform-card" id="download-windows" tabindex="-1">
           <div class="platform-header">
@@ -167,7 +167,7 @@ h3{font-size:20px;font-weight:600;line-height:1.3}
           <ul class="file-list">
             {byOs('windows').map((i) => <li class="file-row"><span class="file-name">{i.label} <span class="file-ext">({i.note})</span></span><span class="file-size">{formatSize(i.asset!.size)}</span><a href={i.asset!.browser_download_url} class="file-dl" rel="noopener" aria-label={`下载 Windows ${i.label} (${i.note})`}>下载</a></li>)}
           </ul>
-          {!byOs('windows').length && <p>此版本未提供对应安装包，请查看<a href={stable.html_url} rel="noopener">正式发行资产</a>。</p>}
+          {!byOs('windows').length && <p class="missing-download">此版本未列出对应安装包，请查看<a href={stable.html_url} rel="noopener">正式发行资产</a>。</p>}
         </section>
         <section class="platform-card" id="download-linux" tabindex="-1">
           <div class="platform-header">
@@ -175,9 +175,9 @@ h3{font-size:20px;font-weight:600;line-height:1.3}
             <h3 class="platform-name">Linux（x86_64）</h3>
           </div>
           <ul class="file-list">
-            {byOs('linux').map((i) => <li class="file-row"><span class="file-name">{i.label} <span class="file-ext">({i.note})</span></span><span class="file-size">{formatSize(i.asset!.size)}</span><a href={i.asset!.browser_download_url} class="file-dl" rel="noopener" aria-label={`下载 Linux ${i.label} (${i.note})`}>下载</a></li>)}
+            {byOs('linux').map((i) => <li class="file-row"><span class="file-name">{i.label} <span class="file-ext">({i.note})</span></span><span class="file-size">{formatSize(i.asset!.size)}</span><a href={i.asset!.browser_download_url} class="file-dl" rel="noopener" aria-label={`下载 Linux x86_64 ${i.label} (${i.note})`}>下载</a></li>)}
           </ul>
-          {!byOs('linux').length && <p>此版本未提供对应安装包，请查看<a href={stable.html_url} rel="noopener">正式发行资产</a>。</p>}
+          {!byOs('linux').length && <p class="missing-download">此版本未列出对应安装包，请查看<a href={stable.html_url} rel="noopener">正式发行资产</a>。</p>}
         </section>
       </div>
       <p class="dl-more">{pre && <>测试版 <a href="/changelog/">v{version(pre)}</a> 已发布，可在 <a href={pre.html_url} rel="noopener">GitHub</a> 下载试用。</>}所有历史版本与校验文件（SHA256SUMS）见 <a href="https://github.com/Gridea-Pro/gridea-pro/releases" rel="noopener">GitHub Releases</a>。macOS 与 Windows 安装包暂未签名，首次打开如遇系统拦截，请参阅<a href="/docs/faq/">常见问题</a>。</p>
