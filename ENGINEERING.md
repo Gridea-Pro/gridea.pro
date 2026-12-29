@@ -36,6 +36,12 @@ Every week, inspect `npm outdated` and security advisories; record real findings
 
 A deterministic gate catches known regressions; it is not proof of universal best practice. Record exceptions, evidence, owner and review date, and remove exceptions once the constraint is gone.
 
+### 官网数据更新
+
+主程序发布版本时会通知官网重建。每六小时，`Refresh website data` 还会对照正式站点的 `/publication.json` 检查主题和版本。工作流仅在 `main` 使用 `website-refresh` 环境的部署钩子。重新构建后，必须在官网读到新的构建时间和匹配的内容摘要才算成功。部署失败后可在 Actions 中重跑，勾选强制构建可重新发布同一批数据。
+
+兜底快照有变化时，从该次运行下载 `website-snapshots`，核对上游内容后将两个 JSON 文件放入 `src/data/snapshots/`，单独提交 PR。也可用 Node 24 执行 `node scripts/sync-themes.mjs` 和 `node scripts/sync-releases.mjs` 生成最新快照。更新快照的 PR 可以独立审核，官网发布无需等待合并。
+
 ### Current dependency risk register (2026-12-25)
 
 Registry `npm audit --omit=dev` comparison: previous lockfile 31 findings (3 critical / 20 high / 7 moderate / 1 low), new compatible stable lockfile after an explicitly scoped security override 9 (0 critical / 3 high / 6 moderate). These are audit package findings, not a count of exploits affecting the deployed site.

@@ -1,0 +1,69 @@
+name: Refresh website data
+
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  repository_dispatch:
+    types: [gridea-pro-release]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 即使数据一致也重新构建
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-data-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    environment: website-refresh
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check themes and releases against production
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/sync-themes.mjs
+          node scripts/sync-releases.mjs
+          node scripts/verify-publication.mjs >> "$GITHUB_OUTPUT"
+          if ! git diff --quiet -- src/data/snapshots; then
+            echo "snapshots=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Request production rebuild
+        id: deploy
+        if: steps.check.outputs.changed == 'true' || github.event_name == 'repository_dispatch' || inputs.force
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        shell: bash
+        run: |
+          test -n "$HOOK"
+          curl --silent --fail --max-time 30 --request POST "$HOOK" |
+            jq -e '.job | select(.id and .state == "PENDING") | .id'
+      - name: Verify production data after deployment
+        if: steps.deploy.outcome == 'success'
+        env:
+          PREVIOUS_BUILD: ${{ steps.check.outputs.build }}
+        run: node scripts/verify-publication.mjs
+      - name: Prepare fallback snapshots for a separate PR
+        if: always() && steps.check.outputs.snapshots == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: website-snapshots
+          path: src/data/snapshots/*.json
+          if-no-files-found: error
+          retention-days: 14
