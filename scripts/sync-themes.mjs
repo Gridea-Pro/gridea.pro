@@ -1,4 +1,4 @@
-// 只在主题索引变化时更新快照，由官网仓库现有部署流程重建静态页面。
+// 工作流用快照比对上游变化并触发重建。仓库里的兜底快照通过独立 PR 更新。
 import { readFile, writeFile } from 'node:fs/promises';
 import { fetchIndex } from '../src/data/theme-index.ts';
 
